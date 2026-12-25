@@ -2,9 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://counter.getdriftlog.com/</loc>
-    <lastmod>2026-10-04</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://counter.getdriftlog.com/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ja-counter.getdriftlog.com/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://counter.getdriftlog.com/zh-hant/" />
+  </url>
+  <url>
+    <loc>https://counter.getdriftlog.com/zh-hant/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://counter.getdriftlog.com/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ja-counter.getdriftlog.com/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://counter.getdriftlog.com/zh-hant/" />
   </url>
   <url>
     <loc>https://counter.getdriftlog.com/passport/</loc>
@@ -16,13 +24,21 @@
   </url>
   <url>
     <loc>https://counter.getdriftlog.com/us/2026/</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-10-24</lastmod>
   </url>
   <url>
     <loc>https://counter.getdriftlog.com/2026/</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://counter.getdriftlog.com/2026/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ja-counter.getdriftlog.com/2026/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://counter.getdriftlog.com/zh-hant/2026/" />
+  </url>
+  <url>
+    <loc>https://counter.getdriftlog.com/zh-hant/2026/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://counter.getdriftlog.com/2026/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ja-counter.getdriftlog.com/2026/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://counter.getdriftlog.com/zh-hant/2026/" />
   </url>
   <url>
     <loc>https://counter.getdriftlog.com/ja/</loc>
@@ -30,7 +46,7 @@
   </url>
   <url>
     <loc>https://counter.getdriftlog.com/ja/2026/</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-10-24</lastmod>
   </url>
   <url>
     <loc>https://counter.getdriftlog.com/tools/timeline-json-reader/</loc>
@@ -43,5 +59,35 @@
   <url>
     <loc>https://counter.getdriftlog.com/schengen/</loc>
     <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://counter.getdriftlog.com/travel-history/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://counter.getdriftlog.com/travel-history/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ja-counter.getdriftlog.com/travel-history/" />
+  </url>
+  <url>
+    <loc>https://counter.getdriftlog.com/rank/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://counter.getdriftlog.com/rank/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ja-counter.getdriftlog.com/rank/" />
+  </url>
+  <url>
+    <loc>https://counter.getdriftlog.com/embed/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://counter.getdriftlog.com/embed/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ja-counter.getdriftlog.com/embed/" />
+  </url>
+  <url>
+    <loc>https://counter.getdriftlog.com/stamp-game/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://counter.getdriftlog.com/stamp-game/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ja-counter.getdriftlog.com/stamp-game/" />
+  </url>
+  <url>
+    <loc>https://counter.getdriftlog.com/bingo/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://counter.getdriftlog.com/bingo/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ja-counter.getdriftlog.com/bingo/" />
   </url>
 </urlset>

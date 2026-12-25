@@ -1,4 +1,13 @@
+# counter.getdriftlog.com is public and meant to be read. Search engines and AI systems may
+# crawl it, index it, quote it, use it to answer questions, and train on it.
+# A summary written for machines: https://counter.getdriftlog.com/llms.txt
+#
+# Content signals (https://contentsignals.org/):
+#   search   = building a search index and showing results
+#   ai-input = using pages as input for AI-generated answers
+#   ai-train = training or fine-tuning AI models
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://counter.getdriftlog.com/sitemap.xml

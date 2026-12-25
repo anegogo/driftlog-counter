@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Put your countries-visited map on your blog or Notion page — free embed</title>
+<link rel="icon" type="image/png" href="/img/icon-64.png" />
+<link rel="apple-touch-icon" href="/img/icon-180.png" />
+<meta name="description" content="A map of the countries you've been to, for your blog, your about page or a Notion page. Pick the countries or paste your Driftlog Counter link, then copy one line of HTML. Free, no account, no tracking in the embed." />
+<link rel="canonical" href="https://counter.getdriftlog.com/embed/" />
+<link rel="alternate" hreflang="en" href="https://counter.getdriftlog.com/embed/" />
+<link rel="alternate" hreflang="ja" href="https://ja-counter.getdriftlog.com/embed/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Driftlog" />
+<meta property="og:url" content="https://counter.getdriftlog.com/embed/" />
+<meta property="og:title" content="Put your countries-visited map on your blog" />
+<meta property="og:description" content="Pick the countries or paste your map link, then copy one line of HTML. Free, no account, no tracking in the embed." />
+<meta property="og:image" content="https://counter.getdriftlog.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Put your countries-visited map on your blog" />
+<meta name="twitter:description" content="Pick the countries or paste your map link, then copy one line of HTML. Free, no account, no tracking in the embed." />
+<meta name="twitter:image" content="https://counter.getdriftlog.com/og.png" />
+<script>
+// Inside somebody's page the map is all there is: decide before anything is drawn.
+(function(){ var framed = false; try { framed = window.self !== window.top; } catch (e){ framed = true; }
+  if (framed || /[?&]frame\b/.test(location.search)) document.documentElement.className = 'framed'; })();
+</script>
+<link rel="stylesheet" href="/fonts.css" />
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  [hidden]{display:none!important}
+  :root{ --cream:#FCF7F0; --cream2:#F6EADF; --ink:#322014; --muted:#7A6555; --muted2:#7D6656; --accent:#D6692E; --accent-d:#B9561F; --accent-t:#A84D1B; --line:#EAD9C9; --card:#FFFDFB; --tint:#FFF6EE; --over:#8E1F12; }
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(180deg,var(--cream) 0%,var(--cream2) 100%);color:var(--ink);min-height:100vh;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{text-align:center;padding:56px 0 6px}
+  .kicker{font-size:12px;letter-spacing:.38em;font-weight:600;color:var(--accent-t);text-transform:uppercase}
+  .kicker a{color:inherit;text-decoration:none}
+  h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(30px,5.4vw,48px);line-height:1.14;margin-top:18px;letter-spacing:-.015em;text-wrap:balance}
+  .lead{font-weight:300;color:var(--muted);margin:18px auto 0;max-width:620px;font-size:clamp(15px,2.1vw,18px)}
+  .card{margin:30px 0 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px}
+  .card h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(22px,3.6vw,28px);line-height:1.2}
+  .hint{color:var(--muted);font-size:14px;margin-top:6px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .btn{font-family:inherit;font-weight:500;font-size:15px;padding:12px 20px;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;display:inline-block;line-height:1.3}
+  .btn.primary{background:var(--accent-d);border-color:var(--accent-d);color:#fff}
+  .btn.primary:hover{background:var(--accent-t);border-color:var(--accent-t)}
+  .btn:hover{border-color:var(--accent)}
+  .btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  label{font-size:13px;color:var(--muted);font-weight:500;display:block;margin:16px 0 4px}
+  input[type=text],textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;display:block}
+  textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.5;resize:vertical;min-height:92px;word-break:break-all}
+  .preview{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#FDF6EE}
+  .preview iframe{display:block;width:100%;aspect-ratio:12/8;border:0}
+  .status{font-size:14px;color:var(--muted);margin-top:10px;min-height:22px}
+  .status.bad{color:var(--over)}
+  .how,.faq{margin:48px auto 0;max-width:680px;font-size:14px;color:var(--muted)}
+  .how h2,.faq h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:21px;color:var(--ink);margin-bottom:10px;text-align:center}
+  .how dl,.faq dl{display:grid;gap:14px}
+  .how dt,.faq dt{color:var(--ink);font-weight:500}
+  .how dd,.faq dd{margin-top:2px}
+  .how a,.faq a,.hint a,.appline a{color:var(--accent-t)}
+  .how code{font-size:12.5px;background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+  .appline{text-align:center;font-size:14px;color:var(--muted);margin:30px auto 0;max-width:620px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .appline b{color:var(--ink);font-weight:600}
+  .appline a{font-weight:500}
+  footer{text-align:center;padding:48px 0 60px;color:var(--muted2);font-size:13px}
+  footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+
+  /* the map alone, inside somebody's page */
+  #frame{display:none}
+  .framed body{background:#FDF6EE;min-height:0;height:100vh;overflow:hidden}
+  .framed .wrap{display:none}
+  .framed #frame{display:flex;flex-direction:column;height:100vh}
+  #frame canvas{flex:1 1 auto;min-height:0;width:100%;object-fit:contain;display:block}
+  #frame .cap{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 12px 8px;font-size:13px;color:var(--muted);white-space:nowrap}
+  #frame .cap b{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:17px;color:var(--ink)}
+  #frame .cap a{color:var(--accent-t);text-decoration:none;overflow:hidden;text-overflow:ellipsis}
+  #frame .cap a:hover{text-decoration:underline}
+  #frame .msg{margin:auto;padding:16px;text-align:center;font-size:14px;color:var(--muted)}
+  @media (max-width:340px){ #frame .cap .of{display:none} }
+  @media (max-width:600px){ header{padding-top:40px} .card{padding:20px 16px} }
+</style>
+</head>
+<body>
+<div id="frame">
+  <canvas id="mapCanvas" width="1200" height="700" role="img" aria-label="World map with the countries visited filled in"></canvas>
+  <p class="msg" id="frameMsg" hidden></p>
+  <p class="cap" id="frameCap" hidden><span><b id="frameN">0</b> <span class="of">of 194 countries</span></span><a id="frameLink" href="https://counter.getdriftlog.com/" target="_blank" rel="noopener">Make your own map · Driftlog</a></p>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="kicker"><a href="/">Driftlog</a></div>
+    <h1>Put your map on your blog</h1>
+    <p class="lead">A map of the countries you've been to, for a blog post, an about page or a Notion page. Pick the countries or paste your map link, then copy one line of HTML. Free, no account, and the embed doesn't track your readers.</p>
+  </header>
+
+  <section class="card" id="make" aria-labelledby="makeTitle">
+    <h2 id="makeTitle">1. Your countries</h2>
+    <p class="hint">Already counted them on the <a href="/">Driftlog Counter</a>? Press <b>Share</b> or <b>Copy link</b> under your result there, and paste what you get here. Otherwise pick them by hand.</p>
+    <label for="paste">Your map link</label>
+    <input type="text" id="paste" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://counter.getdriftlog.com/c/12/#v=1…" />
+    <div class="btns">
+      <button class="btn" id="pickBtn" type="button">Pick countries by hand</button>
+      <a class="btn" href="/">Count them from my photos</a>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div id="pickerHost"></div>
+  </section>
+
+  <section class="card" id="result" hidden aria-labelledby="resultTitle">
+    <h2 id="resultTitle" tabindex="-1">2. Copy the code</h2>
+    <p class="hint" id="resultHint"></p>
+    <div class="preview"><iframe id="previewFrame" title="Preview of the embedded map" loading="lazy"></iframe></div>
+    <label for="code">For a blog or any web page (HTML)</label>
+    <textarea id="code" readonly rows="4" aria-describedby="codeHelp"></textarea>
+    <div class="btns">
+      <button class="btn primary" id="copyCode" type="button">Copy the code</button>
+      <button class="btn" id="copyUrl" type="button">Copy the link (Notion)</button>
+      <button class="btn" id="savePng" type="button">Save as an image</button>
+    </div>
+    <p class="hint" id="codeHelp">Paste the code where you want the map. In Notion, type <b>/embed</b> and paste the link. Where a site doesn't allow embeds, use the image.</p>
+    <p class="status" id="status2" role="status" aria-live="polite"></p>
+  </section>
+
+  <p class="appline"><b>A map that fills itself in.</b> Driftlog, an app for iPhone and Android, finds the countries in your photos and keeps the map up to date as you travel. No account, and your photos stay on your phone. <a id="appLink" href="https://apps.apple.com/app/id6785328399?ppid=5a2b9909-a132-4847-9b8b-75121e8f78e1&amp;pt=129098692&amp;ct=en_embed&amp;mt=8" rel="noopener">See it on the App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.shioristudio.zubotabi" rel="noopener">Google Play</a></p>
+
+  <section class="how" aria-labelledby="howTitle">
+    <h2 id="howTitle">How it works</h2>
+    <dl>
+      <div><dt>What the code is</dt><dd>One <code>&lt;iframe&gt;</code> that opens this page with your list of countries after the <code>#</code>. The list never reaches a server: the part of an address after <code>#</code> stays in the reader's browser, which draws the map from it.</dd></div>
+      <div><dt>What your readers load</dt><dd>This page, its fonts and the border file (about 900 KB, <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a> 1:50m), all from counter.getdriftlog.com. No analytics, no cookies, no third-party requests.</dd></div>
+      <div><dt>Changing the map later</dt><dd>The list is inside the code, so the map changes only when you paste new code. Come back here after your next trip.</dd></div>
+      <div><dt>Size</dt><dd>The map fills the width it is given and keeps its shape. To make it smaller, wrap it in an element with a width, or change <code>width:100%</code> in the code.</dd></div>
+    </dl>
+  </section>
+
+  <section class="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Questions</h2>
+    <dl>
+      <div><dt>Which sites accept it?</dt><dd>Any site where you can write HTML: a self-hosted WordPress (Custom HTML block), Ghost, a static site, most site builders with an “embed code” block. Notion takes the link in an embed block. Sites that strip iframes (Medium, Substack, WordPress.com free plans) need the image instead.</dd></div>
+      <div><dt>Which countries are counted?</dt><dd>The 193 member states of the United Nations and Taiwan, 194 in all: the same list as the Driftlog Counter and the app.</dd></div>
+      <div><dt>Does it cost anything, or need an account?</dt><dd>No. It is free, and there is nothing to sign up for.</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    Made by <a href="https://getdriftlog.com" rel="noopener">Driftlog</a> — a travel map that fills itself in. Borders: <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a> (public domain). · <a href="/">Count your countries from photos</a> · <a href="/passport/">Passport page</a> · <a href="/travel-history/">Travel history for forms</a> · <a href="https://ja-counter.getdriftlog.com/embed/" hreflang="ja" lang="ja">日本語</a>
+  </footer>
+</div>
+
+<script src="/kit.js"></script>
+<script>
+'use strict';
+const Kit = window.DriftlogKit;
+const $ = s => document.querySelector(s);
+const FRAMED = document.documentElement.classList.contains('framed');
+const TOTAL = Kit.COUNTRIES.length;
+
+// ---------- the map alone ----------
+async function drawFrame(){
+  const link = Kit.readLink(location.hash);
+  const msg = $('#frameMsg'), cap = $('#frameCap'), canvas = $('#mapCanvas');
+  if (!link || link.error){
+    canvas.hidden = true; cap.hidden = true; msg.hidden = false;
+    msg.innerHTML = 'This map link can’t be read. <a href="' + Kit.SITE + '/embed/" target="_blank" rel="noopener">Make a new one</a>';
+    return;
+  }
+  const codes = [...link.codes];
+  $('#frameN').textContent = Kit.countOf(link.codes);
+  canvas.setAttribute('aria-label', `World map with ${codes.length ? codes.map(Kit.nameOf).join(', ') : 'no countries'} filled in`);
+  cap.hidden = false; msg.hidden = true; canvas.hidden = false;
+  try { Kit.drawSharedMap(canvas, await Kit.loadFeats(), codes); }
+  catch (e){ canvas.hidden = true; msg.hidden = false; msg.textContent = 'The map did not load. Reload the page to try again.'; }
+}
+
+// ---------- the page that makes the code ----------
+let codes = null;
+const embedUrl = set => `${Kit.SITE}/embed/#${Kit.linkHash(set)}`;
+const snippet = set => `<iframe src="${embedUrl(set)}" title="Map of the ${Kit.countOf(set)} countries I've been to" loading="lazy" style="width:100%;aspect-ratio:12/8;border:0;border-radius:12px"></iframe>`;
+const say = (t, bad) => { const el = $('#status'); el.textContent = t; el.classList.toggle('bad', !!bad); };
+const say2 = t => { $('#status2').textContent = t; };
+function show(set, focus){
+  codes = set;
+  const n = Kit.countOf(set);
+  $('#result').hidden = false;
+  $('#resultHint').textContent = `${n} of ${TOTAL} ${n === 1 ? 'country' : 'countries'}. This is what your readers will see.`;
+  $('#code').value = snippet(set);
+  const f = $('#previewFrame'), src = '/embed/?frame#' + Kit.linkHash(set);
+  if (f.getAttribute('src') !== src){ f.setAttribute('src', src); try { f.contentWindow.location.replace(src); } catch (e){} }
+  history.replaceState(null, '', '#' + Kit.linkHash(set));
+  say2('');
+  if (focus){ $('#resultTitle').focus({ preventScroll: true }); $('#result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+}
+function fromText(text){
+  const t = String(text || '').trim();
+  if (!t){ say(''); return; }
+  // The counter copies a line of text with the link in it: take the list out of whatever was pasted.
+  let src = t;
+  if (/%[0-9A-Fa-f]{2}/.test(src)){ try { src = decodeURIComponent(src); } catch (e){} }      // a mail link-wrapper's #v%3D1.…
+  const m = /v=\d+\.[A-Za-z0-9_-]*(?:&y=[A-Za-z0-9_-]*)?/.exec(src);
+  const link = m ? Kit.readLink('#' + m[0]) : null;
+  if (!link){ say('That doesn’t look like a map link. On the counter, press Share or Copy link under your result and paste it here.', true); return; }
+  if (link.error){ say(link.error === 'version' ? 'That link is from a newer version of the counter than this page understands.' : 'That link is cut short or damaged. Copy it again from the counter.', true); return; }
+  if (!link.codes.size){ say('That link has no countries in it.', true); return; }
+  say('');
+  show(link.codes, true);
+}
+function openPicker(){
+  const host = $('#pickerHost');
+  Kit.picker(host, { initial: codes ? [...codes] : [], title: 'Tap the countries you’ve been to', doneLabel: 'Make the map', cancelLabel: 'Cancel',
+    onDone: set => { host.textContent = ''; if (!set.size){ say('Pick at least one country.', true); return; } say(''); show(set, true); },
+    onCancel: () => { host.textContent = ''; } });
+  host.scrollIntoView({ block: 'nearest' });
+}
+async function copyText(text, ok){
+  try { await navigator.clipboard.writeText(text); say2(ok); }
+  catch (e){ $('#code').focus(); $('#code').select(); say2('This browser didn’t allow copying. The code is selected: copy it by hand.'); }
+}
+async function savePng(){
+  if (!codes) return;
+  say2('Drawing the image…');
+  try {
+    const c = document.createElement('canvas'); c.width = 1200; c.height = 700;
+    Kit.drawSharedMap(c, await Kit.loadFeats(), [...codes]);
+    Kit.saveCanvas(c, `countries-map-${Kit.countOf(codes)}.png`);
+    say2('Saved the map as an image.');
+  } catch (e){ say2('The map did not load. Reload the page and try again.'); }
+}
+
+if (FRAMED){
+  drawFrame();
+  window.addEventListener('hashchange', drawFrame);
+} else {
+  $('#appLink').href = Kit.storeUrl('en_embed');
+  $('#paste').addEventListener('input', e => fromText(e.target.value));
+  $('#pickBtn').addEventListener('click', openPicker);
+  $('#copyCode').addEventListener('click', () => { if (codes) copyText(snippet(codes), 'Copied. Paste it into your page’s HTML.'); });
+  $('#copyUrl').addEventListener('click', () => { if (codes) copyText(embedUrl(codes), 'Copied. In Notion, type /embed and paste it.'); });
+  $('#savePng').addEventListener('click', savePng);
+  const link = Kit.readLink(location.hash);
+  if (link && !link.error && link.codes.size) show(link.codes, false);
+}
+</script>
+</body>
+</html>

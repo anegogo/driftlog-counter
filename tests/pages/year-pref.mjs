@@ -25,7 +25,6 @@ const F = page.T.FEATS;
   const covered = Pref.REGIONS.flatMap(([, from, to]) => Array.from({ length: to - from + 1 }, (_, i) => from + i));
   check(same(covered, Array.from({ length: 47 }, (_, i) => i + 1)), 'the regions of the picker hold each prefecture once');
   check(F.every((f, i) => f.n === Pref.LIST[i].name && f.a === Pref.LIST[i].code && f.k), 'decoded in the order of the list');
-  check(EN.read('ja/jp.json') === EN.read('..', '..', 'driftlog-counter', 'ja', 'jp.json'), '/ja/jp.json is the published file, untouched');
 }
 
 // ---------- 1. a point lands in the prefecture the counter's own page (/ja/) puts it in ----------

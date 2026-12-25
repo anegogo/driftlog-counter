@@ -2,7 +2,7 @@
 
 **How many countries have you been to?** A single static web page that reads the location stored in your photos, a Google Takeout folder or a Google Maps Timeline export, and counts the countries on a world map — entirely in your browser. Nothing is uploaded.
 
-Live: **https://counter.getdriftlog.com** · Japanese: https://ja-counter.getdriftlog.com
+Live: **https://counter.getdriftlog.com** · Japanese: https://ja-counter.getdriftlog.com · Traditional Chinese (繁體中文): https://counter.getdriftlog.com/zh-hant/
 
 How it works, and what went wrong on the way: [Singapore does not exist at 1:110m](https://getdriftlog.com/notes/counting-countries-in-the-browser/).
 
@@ -42,13 +42,19 @@ The same site has a few more pages, built on the same scripts and readers. Like 
 | `/2026/` | **Your 2026 in travel**: a 9:16 card of one year's countries, month by month, with the ones new that year marked. | `2026/index.html`, `year.js`, `scan.js` |
 | `/us/2026/` | The same card for US states. | `us/2026/index.html` |
 | `/ja/`, `/ja/2026/` | In Japanese: Japan's 47 prefectures, and the year card for trips at home. | `ja/index.html`, `ja/pref.js`, `ja/jp.json` |
+| `/zh-hant/`, `/zh-hant/2026/` | The counter and the year card in Traditional Chinese, for Taiwan and Hong Kong. The same 194 countries, link format and readers, with its own `kit.js` (country names and search words in Chinese). The year card leaves out places in Taiwan. | `zh-hant/index.html`, `zh-hant/kit.js`, `zh-hant/2026/index.html` |
+| `/travel-history/` | The list of trips abroad that citizenship and residence forms ask for (date left, date returned, countries, days), built from photo dates and locations or a Timeline export, laid out in the columns of the form you pick. Every row can be corrected by hand. Not legal advice. | `travel-history/index.html`, `travel-history.js`, `travel-history/forms.js` |
+| `/rank/` | Where a number of countries ranks among adults in 24 countries, from Pew Research Center's spring 2023 survey. | `rank/index.html` |
+| `/embed/` | Turns a counter link into an `<iframe>` with the map, for a blog or a Notion page. The list stays after the `#`. | `embed/index.html` |
+| `/stamp-game/` | **Stamp of the Day**: guess the country from its passport stamp in six tries; each wrong guess shows the distance and the direction. | `stamp-game/index.html`, `stamp-game/game.js` |
+| `/bingo/` | **Travel Bingo 2027**: a 3×3 or 5×5 card of travel goals to stamp off, kept in the browser and in the link you share. | `bingo/index.html`, `bingo/bingo.js` |
 | `/schengen/` | A Schengen 90/180-day calculator: stays typed in or offered from the dates of photos taken in Schengen countries. The list stays in the browser's `localStorage`. Not legal advice. | `schengen/index.html`, `schengen.js` |
 
 - `scan.js` is the counter's readers (JPEG, HEIC, RAW, video, Takeout sidecars, Timeline) with the month and the day kept as well as the year; `tests/pages/year.mjs` checks that it finds what the counter's own page finds.
 - **US state lines:** the US Census Bureau's 1:500,000 cartographic boundary file (2024), simplified to about 65 m along the lines between states and the borders with Canada and Mexico and about 2 km along the rest of the coast. On the counter, a point inside a state's outline is counted in the United States whatever the 1:50m country borders say (downtown El Paso, the American side of Niagara Falls).
 - **Prefectures:** GSI's Global Map Japan (地球地図日本), every island kept.
 - `us/us.json` and `ja/jp.json` are generated files; the scripts that build them are not in this repository yet.
-- Two guide pages are served from the same site: `/google-timeline-alternative/` (how to export a Google Maps Timeline) and `/tools/timeline-json-reader/`, an older, separate Timeline reader. Unlike the pages above, the reader loads d3, topojson-client and the 1:110m world-atlas file from cdn.jsdelivr.net.
+- Two guide pages are served from the same site: `/google-timeline-alternative/` (how to export a Google Maps Timeline) and `/tools/timeline-json-reader/`, an older, separate Timeline reader. The reader uses d3, topojson-client and the 1:110m world-atlas file, served from `tools/timeline-json-reader/vendor/`.
 
 ## Run it
 
@@ -88,7 +94,7 @@ https://counter.getdriftlog.com/c/37/#v=1.hADHYCgAAgBAgEwGSAA…
 - **The list.** One bit per country for the 193 UN member states plus Taiwan, in ISO 3166-1 alpha-2 order, six bits per base64url character, trailing zero characters dropped: 33 characters at most. `v=1` is the version; a link with another version, bad characters or bits past the 194th country, or a `#` longer than 512 characters, is ignored and the plain counter opens. An optional `&y=` carries a first-visit year per country (one character each, 1976–2038); the share buttons do not add it. Unknown `key=value` parts are ignored.
 - **The `/c/<N>/` pages** (N = 0–194) exist only for link previews, which fetch the page without the `#` and run no scripts: each has its own Open Graph tags and image (`/c/og/<N>.png`) and forwards to the counter with the `#`. They are `noindex` with a canonical to the top page and are not in the sitemap. They are generated, not committed: `python3 tools/build_share_pages.py .` (Pillow; uses `fonts/` and `countries50.json`).
 - **The images** (the result and the comparison) say where the list came from: “photos” only when it was counted from photos. A Timeline count says “location history”, also once it has been edited by hand, and a pick says “picked by hand”.
-- **The order is fixed.** Links already shared depend on the order of the table in `kit.js` (generated from `countries50.json` by `tools/build_kit_table.py`), so it never changes within version 1. `tests/share.mjs` pins it.
+- **The order is fixed.** Links already shared depend on the order of the table in `kit.js` (and `zh-hant/kit.js`, which has the same order) (generated from `countries50.json` by `tools/build_kit_table.py`), so it never changes within version 1. `tests/share.mjs` pins it.
 
 ## The passport page
 
@@ -120,14 +126,14 @@ https://counter.getdriftlog.com/c/37/#v=1.hADHYCgAAgBAgEwGSAA…
 
 ## Who made this
 
-Aki Takashima ([Shiori Studio](https://getdriftlog.com)), a solo developer in Calgary. I make **Driftlog**, an app for iPhone and Android that keeps this map up to date on its own, and the page links to it. The page itself is free and will stay that way. Bugs and odd countries: open an issue, or email shiori.sutudio@gmail.com.
+Akira Takashima ([Shiori Studio](https://getdriftlog.com)), a solo developer in Calgary. I make **Driftlog**, an app for iPhone and Android that keeps this map up to date on its own, and the page links to it. The page itself is free and will stay that way. Bugs and odd countries: open an issue, or email shiori.sutudio@gmail.com.
 
 ## License
 
-- Code (the HTML pages, `kit.js`, `video.js`, `scan.js`, `year.js`, `schengen.js`, `us/states.js`, `ja/pref.js`, `tools/`, `tests/`): MIT, see [LICENSE](LICENSE).
+- Code (the HTML pages, `kit.js`, `zh-hant/kit.js`, `video.js`, `scan.js`, `year.js`, `schengen.js`, `travel-history.js`, `travel-history/forms.js`, `stamp-game/game.js`, `bingo/bingo.js`, `us/states.js`, `ja/pref.js`, `tools/` except `tools/timeline-json-reader/vendor/`, `tests/`): MIT, see [LICENSE](LICENSE).
 - `countries50.json`: derived from [Natural Earth](https://www.naturalearthdata.com/) (public domain) via [world-atlas](https://github.com/topojson/world-atlas) (ISC), with ISO codes from [i18n-iso-countries](https://github.com/michaelwittig/node-i18n-iso-countries) (MIT). Their notices are in [NOTICE](NOTICE).
 - `us/us.json`: derived from the [US Census Bureau's cartographic boundary files](https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html) (public domain).
 - `ja/jp.json`: 地球地図日本（国土地理院）を加工して作成 — derived from GSI's [Global Map Japan](https://www.gsi.go.jp/kankyochiri/gm_jpn.html). See [NOTICE](NOTICE).
 - Fonts: [Inter](https://github.com/rsms/inter) and [Fraunces](https://github.com/undercasetype/Fraunces), SIL Open Font License 1.1 (`fonts/OFL-*.txt`).
-- `app-demo.mp4`, `app-demo-poster.jpg`, `ja/jp-demo.mp4`, `ja/jp-demo-poster.jpg`, `img/` and `favicon.ico` show the Driftlog app or its icon, and the link-preview images (`og.png`, `og-ja.png`, `us/og.png`, `2026/og.png`, `us/2026/og.png`, `ja/2026/og.png`) are the site's own; none of these is covered by the MIT license.
+- `app-demo.mp4`, `app-demo-poster.jpg`, `ja/jp-demo.mp4`, `ja/jp-demo-poster.jpg`, `img/` and `favicon.ico` show the Driftlog app or its icon, and the link-preview images (`og.png`, `og-ja.png`, `us/og.png`, `2026/og.png`, `us/2026/og.png`, `ja/2026/og.png`, `zh-hant/og.png`, `zh-hant/2026/og.png`) are the site's own; none of these is covered by the MIT license.
 - `stamps/` and `passport/og.png`: the Driftlog app's stamp drawings, not covered by the MIT license. They are the stamps of the [194-stamp poster](https://getdriftlog.com/stamps/) (apart from the three plain ones above), which is free to use and to republish, credit optional.

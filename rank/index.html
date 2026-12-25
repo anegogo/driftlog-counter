@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How many countries has the average person been to? See where your number ranks</title>
+<link rel="icon" type="image/png" href="/img/icon-64.png" />
+<link rel="apple-touch-icon" href="/img/icon-180.png" />
+<meta name="description" content="Type how many countries you've been to and see how that compares with adults in your country: the share who have been to fewer, the same range, and more. Based on Pew Research Center's 2023 survey of 24 countries. Free, nothing is sent anywhere." />
+<link rel="canonical" href="https://counter.getdriftlog.com/rank/" />
+<link rel="alternate" hreflang="en" href="https://counter.getdriftlog.com/rank/" />
+<link rel="alternate" hreflang="ja" href="https://ja-counter.getdriftlog.com/rank/" />
+<meta name="apple-itunes-app" content="app-id=6785328399, affiliate-data=pt=129098692&amp;ct=en_rank_sb" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Driftlog" />
+<meta property="og:url" content="https://counter.getdriftlog.com/rank/" />
+<meta property="og:title" content="How many countries has the average person been to?" />
+<meta property="og:description" content="Type your number and see where it ranks among adults in your country. Based on Pew Research Center's 2023 survey of 24 countries." />
+<meta property="og:image" content="https://counter.getdriftlog.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How many countries has the average person been to?" />
+<meta name="twitter:description" content="Type your number and see where it ranks among adults in your country. Based on Pew Research Center's 2023 survey of 24 countries." />
+<meta name="twitter:image" content="https://counter.getdriftlog.com/og.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How many countries has the average American been to?", "acceptedAnswer": { "@type": "Answer", "text": "In Pew Research Center's spring 2023 survey, 23% of US adults had never left the country, 18% had been to one other country, 14% to two, 18% to three or four, 15% to five to nine, and 11% to ten or more. So about half of US adults have been to two countries or fewer." } },
+    { "@type": "Question", "name": "How many countries have most Japanese people been to?", "acceptedAnswer": { "@type": "Answer", "text": "In the same 2023 survey, 34% of adults in Japan had never been abroad, 19% had been to one country, 12% to two, 15% to three or four, 11% to five to nine, and 8% to ten or more." } },
+    { "@type": "Question", "name": "Is visiting 10 countries a lot?", "acceptedAnswer": { "@type": "Answer", "text": "It depends where you live. Ten or more countries puts you in the top 11% of adults in the United States and the top 8% in Japan, but 43% of adults in the United Kingdom and 57% in Sweden have been to ten or more." } },
+    { "@type": "Question", "name": "Where do these numbers come from?", "acceptedAnswer": { "@type": "Answer", "text": "Pew Research Center, Spring 2023 Global Attitudes Survey, question 79: how many countries have you traveled to outside your own. It was asked of adults in 24 countries and published in December 2023 in the report Attitudes on an Interconnected World." } }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/fonts.css" />
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  [hidden]{display:none!important}
+  :root{ --cream:#FCF7F0; --cream2:#F6EADF; --ink:#322014; --muted:#7A6555; --muted2:#7D6656; --accent:#D6692E; --accent-d:#B9561F; --accent-t:#A84D1B; --line:#EAD9C9; --card:#FFFDFB; --tint:#FFF6EE; --bar:#E8DACA; }
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(180deg,var(--cream) 0%,var(--cream2) 100%);color:var(--ink);min-height:100vh;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{text-align:center;padding:56px 0 6px}
+  .kicker{font-size:12px;letter-spacing:.38em;font-weight:600;color:var(--accent-t);text-transform:uppercase}
+  .kicker a{color:inherit;text-decoration:none}
+  h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(30px,5.4vw,48px);line-height:1.14;margin-top:18px;letter-spacing:-.015em;text-wrap:balance}
+  .lead{font-weight:300;color:var(--muted);margin:18px auto 0;max-width:620px;font-size:clamp(15px,2.1vw,18px)}
+  .card{margin:30px 0 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px}
+  .card h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(22px,3.6vw,28px);line-height:1.2;text-wrap:balance}
+  .hint{color:var(--muted);font-size:14px;margin-top:6px}
+  .hint a,.how a,.faq a,.appline a,.src a{color:var(--accent-t)}
+  .ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px 14px;margin-top:16px}
+  label{font-size:13px;color:var(--muted);font-weight:500;display:block;margin-bottom:4px}
+  input[type=number],select{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;width:100%;height:46px;display:block}
+  input[type=number]{font-variant-numeric:tabular-nums}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .btn{font-family:inherit;font-weight:500;font-size:15px;padding:12px 20px;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;display:inline-block;line-height:1.3}
+  .btn.primary{background:var(--accent-d);border-color:var(--accent-d);color:#fff}
+  .btn.primary:hover{background:var(--accent-t);border-color:var(--accent-t)}
+  .btn:hover{border-color:var(--accent)}
+  .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .big{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(26px,5vw,40px);line-height:1.18;margin-top:6px;text-wrap:balance}
+  .big b{color:var(--accent-d);font-weight:600}
+  .sub{font-size:15px;color:var(--muted);margin-top:10px}
+  .bars{list-style:none;margin-top:18px;display:grid;gap:8px}
+  .bars li{display:grid;grid-template-columns:86px 1fr 46px;gap:10px;align-items:center;font-size:14px}
+  .bars .lab{color:var(--muted)}
+  .bars .track{height:22px;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .bars .fill{display:block;height:100%;background:var(--bar);min-width:2px}
+  .bars .pct{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .bars li.you .lab,.bars li.you .pct{color:var(--ink);font-weight:600}
+  .bars li.you .fill{background:var(--accent)}
+  .bars li.you .track{border-color:var(--accent)}
+  .bars .tag{grid-column:2/-1;font-size:12.5px;color:var(--accent-t);margin-top:-4px}
+  .status{font-size:14px;color:var(--muted);margin-top:10px;min-height:22px}
+  .src{font-size:12.5px;color:var(--muted2);margin-top:14px}
+  .tablewrap{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{font-weight:600;font-size:12.5px;color:var(--muted);background:var(--tint)}
+  tr:last-child td{border-bottom:0}
+  td.r,th.r{text-align:right;white-space:nowrap}
+  tr.home td{font-weight:600;background:var(--tint)}
+  #card{display:none}
+  .appline{text-align:center;font-size:14px;color:var(--muted);margin:30px auto 0;max-width:620px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .appline b{color:var(--ink);font-weight:600}
+  .appline a{font-weight:500}
+  .how,.faq{margin:48px auto 0;max-width:680px;font-size:14px;color:var(--muted)}
+  .how h2,.faq h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:21px;color:var(--ink);margin-bottom:10px;text-align:center}
+  .how dl,.faq dl{display:grid;gap:14px}
+  .how dt,.faq dt{color:var(--ink);font-weight:500}
+  .how dd,.faq dd{margin-top:2px}
+  footer{text-align:center;padding:48px 0 60px;color:var(--muted2);font-size:13px}
+  footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  @media (max-width:600px){ header{padding-top:40px} .card{padding:20px 16px} .ask{grid-template-columns:1fr} .bars li{grid-template-columns:70px 1fr 40px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker"><a href="/">Driftlog</a></div>
+    <h1>Where does your country count rank?</h1>
+    <p class="lead">Type how many countries you've been to. See how many adults in your country have been to fewer, the same and more, from Pew Research Center's 2023 survey of 24 countries. Nothing you type is sent anywhere.</p>
+  </header>
+
+  <section class="card" aria-labelledby="askTitle">
+    <h2 id="askTitle">Your number</h2>
+    <p class="hint">Countries outside the one you live in: the survey didn't count the home country. Not sure of your number? <a href="/">Count it from your photos</a>.</p>
+    <div class="ask">
+      <div><label for="n">Countries you've been to</label><input type="number" id="n" min="0" max="250" step="1" inputmode="numeric" autocomplete="off" /></div>
+      <div><label for="home">Compare with adults in</label><select id="home"></select></div>
+    </div>
+  </section>
+
+  <section class="card" id="result" hidden aria-labelledby="bigLine" aria-live="polite">
+    <p class="hint" id="youLine"></p>
+    <p class="big" id="bigLine"></p>
+    <p class="sub" id="subLine"></p>
+    <ul class="bars" id="bars" aria-label="Share of adults by number of countries visited"></ul>
+    <div class="btns">
+      <button class="btn primary" id="shareBtn" type="button">Share</button>
+      <button class="btn" id="saveBtn" type="button">Save image</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <p class="src" id="srcLine"></p>
+  </section>
+
+  <section class="card" id="others" hidden aria-labelledby="othersTitle">
+    <h2 id="othersTitle">The same number, country by country</h2>
+    <p class="hint" id="othersHint"></p>
+    <div class="tablewrap"><table id="othersTable"></table></div>
+  </section>
+
+  <canvas id="card" width="1080" height="1350" aria-hidden="true"></canvas>
+
+  <p class="appline"><b>Don't count from memory.</b> Driftlog, an app for iPhone and Android, finds the countries in your photos and keeps the count and the map up to date as you travel. No account, and your photos stay on your phone. <a id="appLink" href="https://apps.apple.com/app/id6785328399?ppid=5a2b9909-a132-4847-9b8b-75121e8f78e1&amp;pt=129098692&amp;ct=en_rank&amp;mt=8" rel="noopener">See it on the App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.shioristudio.zubotabi" rel="noopener">Google Play</a></p>
+
+  <section class="how" aria-labelledby="howTitle">
+    <h2 id="howTitle">Where the numbers come from</h2>
+    <dl>
+      <div><dt>The survey</dt><dd>Pew Research Center, Spring 2023 Global Attitudes Survey, question 79: “How many countries have you traveled to outside (survey country)?” It was asked of adults in 24 countries between February and May 2023 and published on 6 December 2023 in the report <a href="https://www.pewresearch.org/global/2023/12/06/international-travel/" rel="noopener">Attitudes on an Interconnected World</a> (the table is in the report's topline, page 49).</dd></div>
+      <div><dt>What “more than” means here</dt><dd>Pew published six groups: none, 1, 2, 3–4, 5–9, and 10 or more. This page adds up the groups below yours. With 7 countries you are in the 5–9 group, so “more than 80%” means 80% answered four or fewer. People inside your own group may have been to more or fewer than you: the survey can't say.</dd></div>
+      <div><dt>What it can't tell you</dt><dd>Ten or more is one group, so 10 countries and 100 countries get the same answer. The numbers are what people said from memory in 2023, each with a margin of error of a few points, and “don't know” answers (1% at most) are left out of the sums. How people count a country (a stopover, a day trip) was up to them.</dd></div>
+      <div><dt>Not affiliated</dt><dd>Pew Research Center did not make this page and bears no responsibility for the way its figures are presented or interpreted here.</dd></div>
+      <div><dt>Privacy</dt><dd>The number and the country you choose stay in your browser: there are no analytics and no cookies. A link you share carries the number and the country after the <code>#</code>, which is not sent to the server.</dd></div>
+    </dl>
+  </section>
+
+  <section class="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Questions</h2>
+    <dl>
+      <div><dt>How many countries has the average American been to?</dt><dd>In Pew Research Center's spring 2023 survey, 23% of US adults had never left the country, 18% had been to one other country, 14% to two, 18% to three or four, 15% to five to nine, and 11% to ten or more. So about half of US adults have been to two countries or fewer.</dd></div>
+      <div><dt>How many countries have most Japanese people been to?</dt><dd>In the same 2023 survey, 34% of adults in Japan had never been abroad, 19% had been to one country, 12% to two, 15% to three or four, 11% to five to nine, and 8% to ten or more.</dd></div>
+      <div><dt>Is visiting 10 countries a lot?</dt><dd>It depends where you live. Ten or more countries puts you in the top 11% of adults in the United States and the top 8% in Japan, but 43% of adults in the United Kingdom and 57% in Sweden have been to ten or more.</dd></div>
+      <div><dt>Where do these numbers come from?</dt><dd>Pew Research Center, Spring 2023 Global Attitudes Survey, question 79: how many countries have you traveled to outside your own. It was asked of adults in 24 countries and published in December 2023 in the report Attitudes on an Interconnected World.</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    Made by <a href="https://getdriftlog.com" rel="noopener">Driftlog</a> — a travel map that fills itself in. · <a href="/">Count your countries from photos</a> · <a href="/embed/">Put your map on your blog</a> · <a href="/passport/">Passport page</a> · <a href="/travel-history/">Travel history for forms</a> · <a href="https://ja-counter.getdriftlog.com/rank/" hreflang="ja" lang="ja">日本語</a>
+  </footer>
+</div>
+
+<script src="/kit.js"></script>
+<script>
+'use strict';
+const Kit = window.DriftlogKit;
+const $ = s => document.querySelector(s);
+// Pew Research Center, Spring 2023 Global Attitudes Survey, Q79, percentages as published (topline, page 49):
+// none, 1, 2, 3-4, 5-9, 10 or more. "Don't know / refused" (0 or 1) is left out, so a row can add up to 99.
+const PEW = {
+  US: [23, 18, 14, 18, 15, 11], CA: [9, 16, 13, 20, 21, 22], FR: [10, 10, 8, 18, 28, 26], DE: [3, 3, 7, 16, 34, 36],
+  GR: [21, 12, 11, 19, 18, 19], HU: [17, 12, 18, 29, 16, 8], IT: [14, 10, 10, 19, 22, 25], NL: [1, 2, 3, 12, 35, 48],
+  PL: [32, 14, 17, 22, 9, 4], ES: [15, 13, 11, 18, 22, 20], SE: [0, 1, 2, 9, 31, 57], GB: [4, 5, 6, 14, 26, 43],
+  AU: [10, 8, 10, 16, 22, 32], IN: [95, 3, 0, 0, 0, 0], ID: [92, 4, 1, 1, 0, 0], JP: [34, 19, 12, 15, 11, 8],
+  KR: [21, 12, 11, 20, 21, 15], IL: [12, 10, 15, 24, 24, 14], KE: [72, 16, 7, 3, 2, 0], NG: [90, 6, 2, 1, 0, 0],
+  ZA: [77, 12, 6, 4, 1, 0], AR: [64, 17, 9, 8, 2, 1], BR: [87, 7, 2, 2, 1, 1], MX: [79, 16, 3, 2, 0, 0],
+};
+const DEFAULT_HOME = 'US';
+const LABELS = ['None', '1', '2', '3–4', '5–9', '10 or more'];
+const LOWER = [0, 1, 2, 3, 5, 10];
+const groupOf = n => n >= 10 ? 5 : n >= 5 ? 4 : n >= 3 ? 3 : n;
+const sum = (a, i, j) => { let s = 0; for (let k = i; k < j; k++) s += a[k]; return s; };
+const THE = new Set(['US', 'GB', 'NL']);
+const theName = c => (THE.has(c) ? 'the ' : '') + Kit.nameOf(c);
+const countries = n => `${n} ${n === 1 ? 'country' : 'countries'}`;
+// What the page says for n countries among adults in `home`.
+function rank(n, home){
+  const b = PEW[home], g = groupOf(n);
+  return { n, home, g, below: sum(b, 0, g), same: b[g], above: sum(b, g + 1, 6), top: sum(b, g, 6), buckets: b };
+}
+// Which sentence fits: nobody wants to read "more than 0%" or "top 100%".
+//  none: never abroad · high: at least half have been to fewer · low: fewer than half have · lowtop: 10 or more
+//  in a country where that is common.
+const kind = r => r.g === 0 ? 'none' : r.below >= 50 ? 'high' : r.g === 5 ? 'lowtop' : 'low';
+// The survey publishes whole numbers, so a 0 means "under 1%" and a sum of 100 "nearly all": nobody is told they
+// have been to more countries than 100% of people, or that they are in the top 0%.
+const pc = x => x <= 0 ? 'under 1%' : x + '%';
+const topOf = x => Math.max(1, x) + '%';
+const cap = s => s[0].toUpperCase() + s.slice(1);
+// "80% of adults in Japan", "nearly all adults in Mexico"; b wraps the figure, up starts the sentence with it
+const adults = (x, home, b = y => y, up = false) => {
+  const w = x >= 100 ? 'nearly all' : pc(x);
+  return `${b(up ? cap(w) : w)}${x >= 100 ? '' : ' of'} adults in ${theName(home)}`;
+};
+const T = {
+  you: r => `You: ${countries(r.n)} outside ${theName(r.home)}.`,
+  big: (r, b = x => `<b>${x}</b>`) => ({
+    none: r.same <= 0 ? `${b('Fewer than 1 in 100')} adults in ${theName(r.home)} have never been abroad` : `${adults(r.same, r.home, b, true)} have never been abroad either`,
+    high: `More countries than ${adults(r.below, r.home, b)}`,
+    low: `${adults(r.above, r.home, b, true)} have been to more countries`,
+    lowtop: `${b(r.same + '%')} of adults in ${theName(r.home)} have been to 10 or more, like you`,
+  })[kind(r)],
+  bigPlain: r => T.big(r, x => x),
+  sub: r => ({
+    none: `${r.above >= 100 ? 'Nearly all' : cap(pc(r.above))} have been to at least one other country.`,
+    high: r.g === 5 ? (r.same <= 0 ? `Fewer than 1 in 100 have been to 10 or more: you're in the top 1%.` : `Only ${r.same}% have been to 10 or more: you're in the top ${r.same}%.`) + ` The survey doesn't go finer than that, so 10 and 100 land in the same group.`
+      : `${cap(pc(r.top))} have been to ${LOWER[r.g]} or more, so you're in the top ${topOf(r.top)}. ${cap(pc(r.above))} have been to ${LOWER[r.g + 1]} or more.`,
+    low: `${cap(pc(r.below))} have been to fewer, and ${pc(r.same)} are in the same group as you (${LABELS[r.g]}).`,
+    lowtop: `${cap(pc(r.below))} have been to fewer. The survey doesn't go finer than 10 or more, so 10 and 100 land in the same group.`,
+  })[kind(r)],
+  tag: 'You are here',
+  share: r => ({
+    none: `How many countries have you been to? See where your number ranks.`,
+    high: `I've been to ${countries(r.n)}: more than ${adults(r.below, r.home)} (Pew Research Center, 2023). Where does your number rank?`,
+    low: `I've been to ${countries(r.n)}. ${adults(r.above, r.home, undefined, true)} have been to more (Pew Research Center, 2023). Where does your number rank?`,
+    lowtop: `I've been to ${countries(r.n)}. In ${theName(r.home)}, ${r.same}% of adults have been to 10 or more (Pew Research Center, 2023). Where does your number rank?`,
+  })[kind(r)],
+  src: `Data: Pew Research Center, Spring 2023 Global Attitudes Survey (Q79). <a href="#howTitle">How to read it</a>`,
+  othersHint: r => `What ${countries(r.n)} would mean among adults in each of the 24 countries surveyed.`,
+  th: ['Country', 'Been to fewer', 'Same group', 'Been to more'],
+  cardKicker: 'DRIFTLOG',
+  cardUnit: r => r.n === 1 ? 'country' : 'countries',
+  cardFoot: 'Data: Pew Research Center, 2023',
+  cardUrl: 'counter.getdriftlog.com/rank',
+  shared: 'Copied the text and the link.', saved: 'Saved the image.',
+  file: 'country-rank.png',
+};
+
+const nEl = $('#n'), homeEl = $('#home');
+homeEl.innerHTML = Object.keys(PEW).map(c => [c, Kit.nameOf(c)]).sort((x, y) => x[1].localeCompare(y[1])).map(([c, n]) => `<option value="${c}">${Kit.esc(n)}</option>`).join('');
+const url = r => `${Kit.SITE}/rank/#n=${r.n}&c=${r.home}`;
+let cur = null, shareObj = null;
+
+function draw(){
+  const raw = nEl.value.trim(), n = raw === '' ? NaN : Math.floor(+raw), home = homeEl.value;
+  if (!(n >= 0 && n <= 250) || !PEW[home]){ $('#result').hidden = true; $('#others').hidden = true; cur = null; return; }
+  const r = cur = rank(n, home);
+  $('#result').hidden = false; $('#others').hidden = false;
+  $('#youLine').textContent = T.you(r);
+  $('#bigLine').innerHTML = T.big(r);
+  $('#subLine').textContent = T.sub(r);
+  const max = Math.max(...r.buckets, 1);
+  $('#bars').innerHTML = r.buckets.map((p, i) => `<li${i === r.g ? ' class="you"' : ''}><span class="lab">${LABELS[i]}</span><span class="track"><span class="fill" style="width:${(p / max * 100).toFixed(1)}%"></span></span><span class="pct">${p}%</span>${i === r.g ? `<span class="tag">${T.tag}</span>` : ''}</li>`).join('');
+  $('#srcLine').innerHTML = T.src;
+  $('#status').textContent = '';
+  $('#othersHint').textContent = T.othersHint(r);
+  const all = Object.keys(PEW).map(c => rank(n, c)).sort((x, y) => y.below - x.below || x.above - y.above || Kit.nameOf(x.home).localeCompare(Kit.nameOf(y.home)));
+  $('#othersTable').innerHTML = `<thead><tr><th scope="col">${T.th[0]}</th><th class="r" scope="col">${T.th[1]}</th><th class="r" scope="col">${T.th[2]}</th><th class="r" scope="col">${T.th[3]}</th></tr></thead><tbody>` +
+    all.map(x => `<tr${x.home === home ? ' class="home"' : ''}><td>${Kit.esc(Kit.nameOf(x.home))}</td><td class="r">${x.below}%</td><td class="r">${x.same}%</td><td class="r">${x.above}%</td></tr>`).join('') + '</tbody>';
+  history.replaceState(null, '', `#n=${n}&c=${home}`);
+  drawCard(r);
+  shareObj = Kit.prepareShare($('#card'), { fileName: T.file, text: T.share(r), url: url(r) });
+}
+
+// The image: 1080 × 1350.
+const FONT_SERIF = '"Fraunces", Georgia, serif', FONT_SANS = 'Inter, -apple-system, "Segoe UI", sans-serif';
+// Words for a language with spaces, single characters for one without (Japanese).
+function wrapText(c, text, maxW){
+  const spaced = text.includes(' '), parts = spaced ? text.split(' ') : [...text], glue = spaced ? ' ' : '', lines = [];
+  let line = '';
+  for (const w of parts){ const t = line ? line + glue + w : w; if (c.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line);
+  return lines;
+}
+function drawCard(r){
+  const cv = $('#card'), c = cv.getContext('2d'), W = 1080, H = 1350;
+  c.fillStyle = '#FCF7F0'; c.fillRect(0, 0, W, H);
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  c.fillStyle = '#A84D1B'; c.font = `600 26px ${FONT_SANS}`;
+  if ('letterSpacing' in c) c.letterSpacing = '10px';
+  c.fillText(T.cardKicker, W / 2, 110);
+  if ('letterSpacing' in c) c.letterSpacing = '0px';
+  c.fillStyle = '#D6692E'; c.font = `600 260px ${FONT_SERIF}`;
+  c.fillText(String(r.n), W / 2, 400);
+  c.fillStyle = '#7A6555'; c.font = `300 44px ${FONT_SANS}`;
+  c.fillText(T.cardUnit(r), W / 2, 468);
+  c.fillStyle = '#322014'; c.font = `600 58px ${FONT_SERIF}`;
+  const lines = wrapText(c, T.bigPlain(r), 900);
+  lines.forEach((l, i) => c.fillText(l, W / 2, 590 + i * 72));
+  // bars
+  const top = 590 + lines.length * 72 + 30, rowH = 70, x0 = 300, x1 = 900, max = Math.max(...r.buckets, 1);
+  r.buckets.forEach((p, i) => {
+    const y = top + i * rowH, you = i === r.g;
+    c.textAlign = 'right'; c.fillStyle = you ? '#322014' : '#7A6555'; c.font = `${you ? 600 : 400} 30px ${FONT_SANS}`;
+    c.fillText(LABELS[i], x0 - 24, y + 34);
+    c.fillStyle = '#FFFFFF'; c.strokeStyle = you ? '#D6692E' : '#EAD9C9'; c.lineWidth = 2;
+    c.beginPath(); c.roundRect(x0, y + 6, x1 - x0, 40, 8); c.fill(); c.stroke();
+    c.fillStyle = you ? '#D6692E' : '#E8DACA';
+    const w = Math.max(4, (x1 - x0 - 4) * p / max);
+    c.beginPath(); c.roundRect(x0 + 2, y + 8, w, 36, 6); c.fill();
+    c.textAlign = 'left'; c.fillStyle = you ? '#322014' : '#7A6555'; c.font = `${you ? 600 : 400} 30px ${FONT_SANS}`;
+    c.fillText(p + '%', x1 + 20, y + 36);
+  });
+  c.textAlign = 'center';
+  c.fillStyle = '#8F7765'; c.font = `400 26px ${FONT_SANS}`;
+  c.fillText(T.cardFoot, W / 2, H - 110);
+  c.fillStyle = '#7A6555'; c.font = `500 28px ${FONT_SANS}`;
+  c.fillText(T.cardUrl, W / 2, H - 64);
+}
+
+const setStatus = t => { $('#status').textContent = t; };
+$('#shareBtn').addEventListener('click', () => { if (shareObj) Kit.share(shareObj, { button: $('#shareBtn'), setStatus }); });
+$('#saveBtn').addEventListener('click', () => { if (cur){ Kit.saveCanvas($('#card'), T.file); setStatus(T.saved); } });
+nEl.addEventListener('input', draw);
+homeEl.addEventListener('change', draw);
+
+// ---------- start: a shared link (#n=7&c=JP), a counter link (#v=1.…), or nothing ----------
+{
+  const h = location.hash.replace(/^#/, ''), p = new Map(h.split('&').map(x => x.split('=')).filter(x => x.length === 2));
+  const lang = (navigator.language || '').split('-')[1];
+  let home = PEW[p.get('c')] ? p.get('c') : PEW[String(lang || '').toUpperCase()] ? String(lang).toUpperCase() : DEFAULT_HOME;
+  homeEl.value = home;
+  if (/^\d{1,3}$/.test(p.get('n') || '')) nEl.value = String(Math.min(250, +p.get('n')));
+  else {
+    const link = Kit.readLink(location.hash);
+    if (link && !link.error && link.codes.size){ const set = new Set(link.codes); set.delete(home); nEl.value = String(Kit.countOf(set)); }
+  }
+  if ('fonts' in document) document.fonts.ready.then(() => { if (cur) drawCard(cur); });
+  $('#appLink').href = Kit.storeUrl('en_rank');
+  draw();
+}
+</script>
+</body>
+</html>

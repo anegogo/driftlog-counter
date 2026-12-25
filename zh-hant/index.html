@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>你去過幾個國家？用照片自動算，畫成去過的國家地圖（免費）</title>
+<link rel="icon" type="image/png" href="/img/icon-64.png" />
+<link rel="apple-touch-icon" href="/img/icon-180.png" />
+<meta name="description" content="放進照片或 Google 地圖時間軸的匯出檔，就會算出你去過的國家，並塗在世界地圖上。手邊沒有照片，也可以直接點選國家。全部在瀏覽器裡執行，不用上傳、不用註冊，免費。" />
+<link rel="canonical" href="https://counter.getdriftlog.com/zh-hant/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://counter.getdriftlog.com/zh-hant/" />
+<link rel="alternate" hreflang="en" href="https://counter.getdriftlog.com/" />
+<link rel="alternate" hreflang="ja" href="https://ja-counter.getdriftlog.com/" />
+<link rel="alternate" hreflang="x-default" href="https://counter.getdriftlog.com/" />
+<meta name="apple-itunes-app" content="app-id=6785328399, affiliate-data=pt=129098692&amp;ct=zh_counter_sb" />
+<script>/* 從結果連結（/zh-hant/c/<N>/ 會帶著 #v=1.… 轉到這裡）打開時，Smart App Banner 也算在收到連結的一方。在讀取網頁的途中改寫；沒有在實機的 Safari 上確認過。 */ if (/(?:^#|&|%26)v(?:=|%3D)/i.test(location.hash)) document.querySelector('meta[name="apple-itunes-app"]').content = 'app-id=6785328399, affiliate-data=pt=129098692&ct=zh_share_recv';</script>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Driftlog" />
+<meta property="og:locale" content="zh_TW" />
+<meta property="og:url" content="https://counter.getdriftlog.com/zh-hant/" />
+<meta property="og:title" content="你去過幾個國家？" />
+<meta property="og:description" content="放進照片，去過的國家就會在地圖上塗上顏色。不用上傳，全部在瀏覽器裡執行。" />
+<meta property="og:image" content="https://counter.getdriftlog.com/zh-hant/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="你去過幾個國家？塗上顏色的世界地圖（範例）。counter.getdriftlog.com/zh-hant" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="你去過幾個國家？" />
+<meta name="twitter:description" content="放進照片，去過的國家就會在地圖上塗上顏色。不用上傳，全部在瀏覽器裡執行。" />
+<meta name="twitter:image" content="https://counter.getdriftlog.com/zh-hant/og.png" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"你去過幾個國家？（Driftlog Counter）","url":"https://counter.getdriftlog.com/zh-hant/","applicationCategory":"TravelApplication","operatingSystem":"在瀏覽器裡執行","inLanguage":"zh-Hant","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"description":"從你自己照片裡的 GPS 座標、Google 匯出（Google Takeout）的 Google 相簿檔案，或 Google 地圖時間軸的匯出檔，算出你去過的國家並畫成地圖。手邊沒有照片，也可以直接點選國家。全部在瀏覽器裡執行，不用上傳，也不用註冊。","author":{"@type":"Person","name":"Akira Takashima"},"publisher":{"@type":"Organization","name":"Shiori Studio"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"怎麼知道自己去過幾個國家？","acceptedAnswer":{"@type":"Answer","text":"開著定位拍的照片，檔案裡會存著拍攝地點的 GPS 座標。這個網頁會讀取那些座標，判斷落在哪個國家，算出數量並在地圖上塗色。Google 地圖時間軸的匯出檔（Timeline.json 等）也可以拿來算。手邊沒有照片的話，直接點選國家也行。"}},{"@type":"Question","name":"照片會被上傳到別的地方嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。檔案只在你的瀏覽器裡讀取，檔案和座標都不會傳到伺服器。這個網頁載入的只有它自己的 HTML 與程式、字型、地圖資料和介紹影片，你可以在瀏覽器開發者工具的「網路」面板裡確認。"}},{"@type":"Question","name":"可以用哪些檔案？","acceptedAnswer":{"@type":"Answer","text":"JPEG 和 HEIC 照片、DNG 等以 TIFF 為基礎的 RAW 檔、iPhone 與 Android 拍的影片、Google 匯出（Google Takeout）裡 Google 相簿的 JSON 檔，以及 Google 地圖時間軸的匯出檔（Timeline.json、Records.json、Semantic Location History）。"}},{"@type":"Question","name":"手機可以用嗎？","acceptedAnswer":{"@type":"Answer","text":"iPhone 可以。點「選擇照片」，從照片圖庫挑選，並確認顯示「包含位置」（近期的 iOS 預設就是如此）。要選很多張時，把手指放在第一張上往旁邊滑，再一路往下拖，就能連續選取；每選一批都會加進地圖。想一次算完整個圖庫，Driftlog App 可以直接在手機裡讀取。Android 的瀏覽器會移除照片的位置資訊，請改用 Google 地圖時間軸的匯出檔，或直接點選國家。"}},{"@type":"Question","name":"可以把結果傳給朋友，互相比較嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。用結果下方的「分享」傳出連結，對方打開後會先看到你的地圖，再點選自己去過的國家或用照片來算，就能比較「兩個人都去過」「只有自己去過」「只有對方去過」的國家。連結的路徑裡只有國家的數量，國家清單放在 # 後面，不會傳到伺服器。"}},{"@type":"Question","name":"要付費嗎？","acceptedAnswer":{"@type":"Answer","text":"不用，也不需要註冊。這個網頁由 Driftlog 的開發者製作；Driftlog 是會自動把去過的地方記在地圖上的 App（iPhone、Android）。"}}]}
+</script>
+<link rel="stylesheet" href="/fonts.css" />
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  /* Text contrast (WCAG AA, 4.5:1 on cream2, the darkest background): --muted2 for small notes, --accent-t for small
+     orange text and links, --accent-d under white text (buttons, picked chips). --accent is for large numbers and lines. */
+  :root{
+    --cream:#FCF7F0; --cream2:#F6EADF; --ink:#322014; --muted:#7A6555; --muted2:#7D6656;
+    --accent:#D6692E; --accent-d:#B9561F; --accent-t:#A84D1B; --line:#EAD9C9; --card:#FFFDFB; --tint:#FFF6EE;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"PingFang TC","PingFang HK","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif;background:linear-gradient(180deg,var(--cream) 0%,var(--cream2) 100%);
+    color:var(--ink);min-height:100vh;line-height:1.75}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{text-align:center;padding:60px 0 22px}
+  .kicker{font-size:13px;letter-spacing:.3em;font-weight:600;color:var(--accent-t)}
+  h1{font-family:"PingFang TC","PingFang HK","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif;font-weight:600;font-size:clamp(31px,5.6vw,54px);line-height:1.3;margin-top:20px;letter-spacing:.01em}
+  .lead{font-weight:300;color:var(--muted);margin:20px auto 0;max-width:580px;font-size:clamp(15px,2.1vw,18px)}
+  .drop{margin:32px 0 0;background:var(--card);border:1.5px dashed var(--line);border-radius:20px;padding:44px 24px 36px;text-align:center;
+    transition:border-color .18s,background .18s}
+  .drop.over{border-color:var(--accent);background:var(--tint)}
+  .drop h2{font-family:"PingFang TC","PingFang HK","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif;font-weight:600;font-size:23px;text-wrap:balance}
+  .drop .what{color:var(--muted);font-size:14px;margin:10px auto 0;max-width:560px}
+  .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .btn{font-family:inherit;font-weight:500;font-size:15px;padding:13px 24px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .btn.primary{background:var(--accent-d);border-color:var(--accent-d);color:#fff}
+  .btn.primary:hover{background:var(--accent-t);border-color:var(--accent-t)}
+  .btn:hover{border-color:var(--accent)}
+  .btn:focus-visible,.linkbtn:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .linkbtn{font:inherit;font-size:14px;background:none;border:0;color:var(--accent-t);text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-top:16px}
+  .note{font-size:12.5px;color:var(--muted2);margin-top:14px}
+  .mobile-note{display:none;margin:16px auto 0;max-width:520px;font-size:13.5px;color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left}
+  .is-mobile .mobile-note{display:block}
+  .is-mobile #pickDir{display:none}
+  /* iPhone and iPad: how to select many photos at once in the photo picker (drag across, then down; the grid scrolls
+     on at the bottom edge). The finger goes across the top row and down, and the photos it passes get the blue tick. */
+  .ios-tip{display:none;align-items:center;gap:14px;max-width:440px;margin:18px auto 0;text-align:left;font-size:13.5px;color:var(--muted)}
+  .is-ios .ios-tip{display:flex}
+  .ios-tip b{color:var(--ink);font-weight:600}
+  .ios-tip svg{flex:none;width:60px;height:60px}
+  .ios-tip .ph{fill:var(--line)}
+  .ios-tip .tr{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.45}
+  .ios-tip .k{opacity:0;animation:4s linear infinite}
+  .ios-tip .k circle{fill:#0A84FF;stroke:#fff;stroke-width:1}
+  .ios-tip .k path{fill:none;stroke:#fff;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+  .ios-tip .fg{fill:var(--accent);fill-opacity:.5;stroke:#fff;stroke-width:1.5;animation:tip-fg 4s linear infinite}
+  .ios-tip .k0{animation-name:tip-k0} .ios-tip .k1{animation-name:tip-k1} .ios-tip .k2{animation-name:tip-k2}
+  .ios-tip .k3{animation-name:tip-k3} .ios-tip .k4{animation-name:tip-k4}
+  @keyframes tip-fg{0%{transform:translate(0,0);opacity:0}8%{transform:translate(0,0);opacity:1}36%{transform:translate(46px,0)}66%,84%{transform:translate(46px,46px);opacity:1}92%,100%{transform:translate(46px,46px);opacity:0}}
+  @keyframes tip-k0{0%,8%{opacity:0}9%,93%{opacity:1}94%,100%{opacity:0}}
+  @keyframes tip-k1{0%,21%{opacity:0}22%,93%{opacity:1}94%,100%{opacity:0}}
+  @keyframes tip-k2{0%,34%{opacity:0}35%,93%{opacity:1}94%,100%{opacity:0}}
+  @keyframes tip-k3{0%,50%{opacity:0}51%,93%{opacity:1}94%,100%{opacity:0}}
+  @keyframes tip-k4{0%,64%{opacity:0}65%,93%{opacity:1}94%,100%{opacity:0}}
+  @media (prefers-reduced-motion: reduce){ .ios-tip .k{animation:none;opacity:1} .ios-tip .fg{animation:none;opacity:0} }
+  #status{text-align:center;color:var(--muted);font-size:14px;margin-top:18px;min-height:22px}
+  #status a{color:var(--accent-t)}
+  .bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;max-width:420px;margin:10px auto 0;display:none}
+  .bar.on{display:block}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+  .result{display:none;margin-top:30px}
+  .result.on{display:block}
+  .example-flag{display:none;text-align:center;margin-bottom:12px;font-size:13px;letter-spacing:.08em;font-weight:600;color:var(--accent-t)}
+  .result.example .example-flag{display:block}
+  .count{text-align:center;margin-bottom:12px}
+  .count .n{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(56px,13vw,110px);line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+  .count .lbl{font-size:15px;color:var(--muted);margin-top:8px}
+  canvas{width:100%;height:auto;display:block;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+  .list{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;justify-content:center}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px;font-variant-numeric:tabular-nums}
+  .chip b{font-weight:500}
+  .chip span{color:var(--muted)}
+  .also{text-align:center;color:var(--muted);font-size:13.5px;margin-top:14px}
+  .stats{text-align:center;color:var(--muted2);font-size:12.5px;margin-top:12px;font-variant-numeric:tabular-nums}
+  .actions{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+  .pitch{margin:56px 0 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px 28px;text-align:center}
+  .pitch h3{font-family:"PingFang TC","PingFang HK","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif;font-weight:600;font-size:26px;text-wrap:balance}
+  .pitch p{color:var(--muted);font-weight:300;margin-top:14px;max-width:540px;margin-inline:auto}
+  .pitch .cta{display:inline-block;margin-top:22px;background:var(--accent-d);color:#fff;font-weight:500;padding:14px 30px;border-radius:999px;text-decoration:none}
+  .pitch .cta:hover{background:var(--accent-t)}
+  .pitch .sub{font-size:12.5px;color:var(--muted2);margin-top:14px}
+  .qr-card{display:none}
+  @media (hover:hover) and (pointer:fine) and (min-width:760px){
+    .pitch .qr-card{display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:18px auto 0;padding:8px 18px 8px 8px;background:#fff;border:1px solid var(--line);border-radius:14px}
+    .pitch .qr-card svg{display:block;width:92px;height:92px;flex:none}
+    .pitch .qr-card p{margin:0;max-width:190px;font-size:13.5px;line-height:1.5;color:var(--ink);text-align:left;font-weight:400}
+  }
+  .demo{margin-top:26px}
+  .demo video{width:100%;max-width:264px;aspect-ratio:9/16;display:block;margin:0 auto;background:#fff;
+    border:1px solid var(--line);border-radius:26px;box-shadow:0 12px 34px rgba(50,32,20,.11)}
+  .demo .cap{font-size:12.5px;color:var(--muted2);margin-top:14px;line-height:1.65}
+  .how{margin:44px auto 0;max-width:680px;font-size:14px;color:var(--muted)}
+  .how h3{font-family:"PingFang TC","PingFang HK","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif;font-weight:600;font-size:21px;color:var(--ink);margin-bottom:10px;text-align:center}
+  .how dl{display:grid;gap:14px}
+  .how dt{color:var(--ink);font-weight:500}
+  .how dd{margin-top:2px}
+  .how a{color:var(--accent-t)}
+  footer{text-align:center;padding:48px 0 60px;color:var(--muted2);font-size:13px}
+  footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  .alts{display:flex;gap:4px 20px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .alts .linkbtn{margin-top:0}
+  .chip .fl{margin-right:6px}
+  .linknote{max-width:620px;margin-inline:auto;text-align:center}
+  .linknote code{font-size:12px;word-break:break-all;color:var(--muted)}
+  .recv{text-align:center;padding:52px 0 0}
+  .recv h1{margin-top:16px}
+  .recv .lead{margin-top:14px}
+  .recv canvas{margin-top:26px}
+  .recv-mode header{display:none}
+  .appline{text-align:center;font-size:14px;color:var(--muted);margin-top:16px}
+  .appline a{color:var(--accent-t)}
+  .sharemore a{color:var(--accent-t)}
+  .cmp{margin-top:30px}
+  .cmp h2{font-family:"PingFang TC","PingFang HK","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif;font-weight:600;font-size:clamp(26px,4.4vw,34px);text-align:center;text-wrap:balance}
+  .cmp-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px auto 22px;max-width:620px;text-align:center}
+  .cmp-nums b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(42px,10vw,66px);line-height:1.05;font-variant-numeric:tabular-nums}
+  .cmp-nums span{display:block;font-size:14px;color:var(--muted);margin-top:6px}
+  .cmp-nums span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+  .cmp-nums .both b{color:#8E3A12} .cmp-nums .both span::before{background:#8E3A12}
+  .cmp-nums .mine b{color:var(--accent)} .cmp-nums .mine span::before{background:var(--accent)}
+  .cmp-nums .theirs b{color:#5F87A3} .cmp-nums .theirs span::before{background:#5F87A3}
+  .cmp-lists{display:grid;gap:22px;margin-top:26px}
+  .cmp-lists h3{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center}
+  .cmp-lists .list{margin-top:10px}
+  .cmp-lists .none{text-align:center;font-size:14px;color:var(--muted2);margin-top:8px}
+  .cmp h2.reply{margin-top:44px;font-size:clamp(22px,3.6vw,27px)}
+  .reply-sub{text-align:center;color:var(--muted);font-size:14px;margin:8px auto 18px;max-width:520px}
+  .passrow{text-align:center;margin-top:16px}
+  .passrow a.btn{display:inline-block;text-decoration:none}
+  .passrow span{display:block;font-size:13px;color:var(--muted2);margin-top:8px}
+  @media (prefers-reduced-motion: reduce){ .bar i{transition:none} }
+  .jp-off{display:none!important}   /* 中文版沒有的部分（護照頁、影片）。共用的程式會用到這些元素，所以只留下空的 */
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="recv" id="recv" hidden aria-label="收到的地圖">
+    <div class="kicker">收到的地圖</div>
+    <h1 id="recvTitle">去過 0 個國家</h1>
+    <p class="lead">有人把去過的國家傳給你了。你去過哪些呢？</p>
+    <canvas id="recvMap" width="1200" height="700" role="img" aria-label="塗上對方去過的國家的世界地圖"></canvas>
+    <div class="list" id="recvList"></div>
+    <div class="btns"><button class="btn primary" id="cmpBtn" type="button">和我去過的比一比</button></div>
+    <button class="linkbtn" id="recvPhotos" type="button">或用照片、Google 地圖時間軸來算，再比較</button>
+    <p class="note linknote" id="recvNote"></p>
+  </section>
+
+  <header>
+    <div class="kicker">Driftlog</div>
+    <h1>到現在為止，<br>你去過幾個國家？</h1>
+    <p class="lead">扳著手指數，大概還是會漏掉一兩個。但照片都記得。把照片放進下面，就會幫你算出來。</p>
+  </header>
+
+  <section class="drop" id="drop" aria-label="加入照片或位置檔案">
+    <h2>把照片或資料夾拖到這裡</h2>
+    <p class="what">旅行的照片、從手機匯出的整批照片、Google 匯出（Google Takeout）裡的 Google 相簿資料夾，或 Google 地圖時間軸的匯出檔（Timeline.json）都可以。Takeout 的 zip 請先解壓縮。</p>
+    <div class="btns">
+      <button class="btn primary" id="pickFiles" type="button">選擇照片</button>
+      <button class="btn" id="pickDir" type="button">選擇資料夾</button>
+    </div>
+    <div class="ios-tip" id="iosTip">
+      <svg viewBox="0 0 70 70" aria-hidden="true">
+        <rect class="ph" x="2" y="2" width="20" height="20" rx="3"/><rect class="ph" x="25" y="2" width="20" height="20" rx="3"/><rect class="ph" x="48" y="2" width="20" height="20" rx="3"/>
+        <rect class="ph" x="2" y="25" width="20" height="20" rx="3"/><rect class="ph" x="25" y="25" width="20" height="20" rx="3"/><rect class="ph" x="48" y="25" width="20" height="20" rx="3"/>
+        <rect class="ph" x="2" y="48" width="20" height="20" rx="3"/><rect class="ph" x="25" y="48" width="20" height="20" rx="3"/><rect class="ph" x="48" y="48" width="20" height="20" rx="3"/>
+        <path class="tr" d="M12 12H58V58M54.5 54.5 58 58l3.5-3.5"/>
+        <g class="k k0"><circle cx="17" cy="17" r="4.2"/><path d="M15.1 17.1l1.3 1.4 2.6-2.8"/></g>
+        <g class="k k1"><circle cx="40" cy="17" r="4.2"/><path d="M38.1 17.1l1.3 1.4 2.6-2.8"/></g>
+        <g class="k k2"><circle cx="63" cy="17" r="4.2"/><path d="M61.1 17.1l1.3 1.4 2.6-2.8"/></g>
+        <g class="k k3"><circle cx="17" cy="40" r="4.2"/><path d="M15.1 40.1l1.3 1.4 2.6-2.8"/></g>
+        <g class="k k3"><circle cx="40" cy="40" r="4.2"/><path d="M38.1 40.1l1.3 1.4 2.6-2.8"/></g>
+        <g class="k k3"><circle cx="63" cy="40" r="4.2"/><path d="M61.1 40.1l1.3 1.4 2.6-2.8"/></g>
+        <g class="k k4"><circle cx="17" cy="63" r="4.2"/><path d="M15.1 63.1l1.3 1.4 2.6-2.8"/></g>
+        <g class="k k4"><circle cx="40" cy="63" r="4.2"/><path d="M38.1 63.1l1.3 1.4 2.6-2.8"/></g>
+        <g class="k k4"><circle cx="63" cy="63" r="4.2"/><path d="M61.1 63.1l1.3 1.4 2.6-2.8"/></g>
+        <circle class="fg" cx="12" cy="12" r="6.5"/>
+      </svg>
+      <p><b>一次選很多張：</b>在選照片的畫面，把手指放在第一張上往旁邊滑，再一路往下拖。手指停在畫面底部，畫面就會自動往下捲，一路選下去。</p>
+    </div>
+    <div class="alts">
+      <button class="linkbtn" id="pickBtn" type="button">手邊沒有照片？直接點選國家</button>
+      <button class="linkbtn" id="exampleBtn" type="button">看範例</button>
+    </div>
+    <input type="file" id="fileInput" multiple hidden accept="image/*,video/*,.heic,.heif,.dng,.tif,.tiff,.json,application/json" />
+    <input type="file" id="dirInput" hidden webkitdirectory multiple />
+    <p class="mobile-note" id="mobileNote">在 iPhone 上：點<b>「選擇照片」</b>，從照片圖庫挑選，並確認顯示<b>「包含位置」</b>（預設就是如此）。一次選幾百張最順，每選一批都會加進地圖（用結果下方的<b>「加入更多照片」</b>）。想一次算完整個圖庫，用 <a href="#app">Driftlog App</a> 會快得多。如果你匯出了 Google 地圖時間軸，請點<b>「選擇照片」</b>→<b>「選擇檔案」</b>，再選 <code>location-history.json</code>。</p>
+    <p class="note">不會上傳任何東西。檔案只在你的瀏覽器裡讀取。網頁載入完成後，關掉 Wi-Fi 也照樣能用。</p>
+  </section>
+  <section id="picker" hidden aria-label="選擇國家"></section>
+  <div id="status" role="status" aria-live="polite"></div>
+  <div class="bar" id="bar"><i></i></div>
+
+  <section class="cmp" id="cmp" hidden aria-label="你和對方去過的國家">
+    <h2>你和對方</h2>
+    <div class="cmp-nums">
+      <div class="both"><b id="nBoth">0</b><span>兩個人都去過</span></div>
+      <div class="mine"><b id="nMine">0</b><span>只有你去過</span></div>
+      <div class="theirs"><b id="nTheirs">0</b><span>只有對方去過</span></div>
+    </div>
+    <div class="cmp-lists">
+      <div><h3>兩個人都去過 <span id="hBoth"></span></h3><div class="list" id="lBoth"></div></div>
+      <div><h3>只有你去過 <span id="hMine"></span></h3><div class="list" id="lMine"></div></div>
+      <div><h3>只有對方去過 <span id="hTheirs"></span></h3><div class="list" id="lTheirs"></div></div>
+    </div>
+    <h2 class="reply">傳回去的圖片</h2>
+    <p class="reply-sub">把兩個人的地圖合成一張圖片，和你的連結一起傳回去。圖片裡的「只有我」指的是你。</p>
+    <canvas id="cmpMap" width="1200" height="1500" role="img" aria-label="世界地圖：用三種顏色塗上兩個人都去過、只有你去過、只有對方去過的國家"></canvas>
+    <div class="actions">
+      <button class="btn primary" id="cmpShare" type="button">傳回去</button>
+      <button class="btn" id="cmpSave" type="button">儲存這張圖片</button>
+      <button class="btn" id="cmpEdit" type="button">修改我的國家</button>
+    </div>
+    <p class="passrow jp-off" id="cmpPassRow" hidden><a class="btn" id="cmpPassport" href="/">.</a></p>
+    <div class="jp-off" id="cmpVid" hidden></div>
+    <p class="note linknote">傳回去時，對方會收到這張圖片，以及你自己的連結 <code id="cmpLink"></code>。連結的路徑裡只有你去過的國家數量，國家清單放在 # 後面，瀏覽器不會把這一段傳給任何伺服器（包括我們的）。不過，收到連結的人，以及你用來傳送的 App，都讀得到這份清單。</p>
+    <p class="appline">Driftlog 是 iPhone 與 Android 的 App，會自動讓這樣的地圖保持最新。<a id="cmpApp" href="https://apps.apple.com/app/id6785328399?pt=129098692&amp;ct=zh_share_recv&amp;mt=8" rel="noopener">在 App Store 查看</a></p>
+  </section>
+
+  <section class="result" id="result" aria-label="你去過的國家">
+    <div class="example-flag">這是範例（不是你的照片）</div>
+    <div class="count"><div class="n" id="num">0</div><div class="lbl" id="lbl">個國家</div></div>
+    <canvas id="map" width="1200" height="1150" role="img" aria-label="塗上檔案裡找到的國家的世界地圖"></canvas>
+    <div class="list" id="list"></div>
+    <p class="also" id="also"></p>
+    <p class="stats" id="stats"></p>
+    <div class="actions">
+      <button class="btn primary" id="share" type="button" hidden>分享</button>
+      <button class="btn" id="addMore" type="button" hidden>加入更多照片</button>
+      <button class="btn" id="save" type="button">儲存這張圖片</button>
+      <button class="btn" id="edit" type="button" hidden>修改國家</button>
+      <button class="btn" id="again" type="button">重新開始</button>
+    </div>
+    <p class="passrow jp-off" id="passRow" hidden><a class="btn" id="passLink" href="/">.</a></p>
+    <div class="jp-off" id="vidRow" hidden></div>
+    <div class="sharemore" id="shareMore" hidden>
+      <p class="note linknote">你的連結：<code id="linkTail"></code><br>連結的路徑裡只有國家的數量。國家清單放在 # 後面，瀏覽器不會把這一段傳給任何伺服器（包括我們的）。不過，收到連結的人，以及你用來傳送的 App，都讀得到這份清單。</p>
+      <p class="note"><a id="xpost" href="https://www.threads.com/" target="_blank" rel="noopener">發佈到 Threads</a> · Threads 會收到整個連結（包含國家清單）。</p>
+    </div>
+    <p class="appline" id="appline" hidden>Driftlog 是 iPhone 與 Android 的 App，會自動讓這張地圖保持最新。<a href="https://apps.apple.com/app/id6785328399?pt=129098692&amp;ct=zh_share&amp;mt=8" rel="noopener">在 App Store 查看</a></p>
+  </section>
+
+  <section class="pitch" id="app">
+    <h3>這件事，Driftlog 每天都會自動做。</h3>
+    <p>Driftlog 是 iPhone 與 Android 的 App，會自動讓這張地圖保持最新。不用打卡，也不用寫日記，帶著手機出門，去過的國家和城市就會留在地圖上。它也能像這個網頁一樣讀取你以前的照片，之後就一路自動記錄下去。</p>
+    <div class="demo">
+      <video id="demo" src="/app-demo.mp4" poster="/app-demo-poster.jpg"
+             muted loop playsinline preload="none"
+             aria-label="Driftlog App 的畫面：匯入照片圖庫後，去過的國家一個個被算出來，世界地圖逐漸塗上顏色。"></video>
+      <p class="cap">App 的畫面：匯入照片圖庫後，去過的國家一個個被算出來，地圖逐漸塗上顏色（9 秒、無聲、重複播放）</p>
+    </div>
+    <a class="cta" id="appLink" href="https://apps.apple.com/app/id6785328399?pt=129098692&amp;ct=zh_counter&amp;mt=8" rel="noopener">在 App Store 查看 Driftlog</a>
+    <div class="qr-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect width="37" height="37" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM18 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM4 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM32 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM32 15h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM31 16h1v1h-1zM5 17h1v1h-1zM6 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM31 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM30 22h1v1h-1zM32 22h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM32 24h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM32 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM31 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM13 29h1v1h-1zM16 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM15 31h1v1h-1zM17 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM32 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM14 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1z" fill="#322014"/></svg><p>正在用電腦看的話，拿手機相機掃一下，就會打開 App 的頁面。</p></div>
+    <p class="sub">Android 手機：<a href="https://play.google.com/store/apps/details?id=com.shioristudio.zubotabi" rel="noopener">在 Google Play 查看 Driftlog</a> · <a href="https://getdriftlog.com/zh-hant/about/" rel="noopener">Driftlog 是什麼？</a></p>
+    <p class="sub">可以免費開始用 · 一次買斷，沒有訂閱 · iPhone、iPad（iOS 17 以上）與 Android · 不用帳號，伺服器上不會留下任何東西</p>
+  </section>
+
+  <section class="how" aria-label="這個網頁的運作方式">
+    <h3>運作方式</h3>
+    <dl>
+      <div><dt>照片</dt><dd>開著定位拍的照片，會在稱為 EXIF 的中繼資料裡存著 GPS 座標。這個網頁只讀取 JPEG 的開頭、HEIC 的中繼資料和影片的檔頭，不會看照片裡拍了什麼。讀到的座標會拿去和國界資料比對。</dd></div>
+      <div><dt>Google 匯出與時間軸</dt><dd>Google 相簿的匯出檔裡，每張照片旁邊都有一個小小的 JSON 檔，位置就記在裡面。Google 地圖時間軸的匯出檔（改存在手機之後的 <code>Timeline.json</code>，以及以前的 <code>Records.json</code> 和 Semantic Location History）會分段讀取，所以檔案很大也沒問題。另外，Driftlog App 本身不會匯入這些檔案，讀得到的只有這個網頁。怎麼從手機匯出，請看<a href="https://getdriftlog.com/google-maps-timeline-countries/" hreflang="en">Google 地圖時間軸的匯出方法（英文）</a>。</dd></div>
+      <div><dt>什麼算一個國家</dt><dd>最上面的數字以「193 個聯合國會員國＋台灣」計算。梵蒂岡、科索沃這類沒有加入聯合國的國家，以及香港、波多黎各、格陵蘭等地區，會列在下方並塗在地圖上，但不算進數字（Driftlog App 會把這些地區也各算一個，所以 App 裡的數字可能比較多）。國界採用 Natural Earth 的 1:50m 資料（小國用 1:10m），在國界 1 公里左右拍的照片，有可能被判定在隔壁國。其他算法（例如旅行者俱樂部的名單，還有轉機算不算），請看<a href="https://getdriftlog.com/zh-hant/how-to-count-countries-visited/">怎麼計算去過的國家</a>。</dd></div>
+      <div><dt>隱私</dt><dd>檔案和座標都不會離開你的電腦或手機。這個網頁載入的只有它自己的 HTML 與程式、字型、地圖資料和介紹影片，都會在打開網頁後一兩秒內載入完成（從分享的連結打開時，介紹影片會等你捲到那裡才載入），之後就算斷線也能繼續用。沒有流量分析，也沒有 Cookie。</dd></div>
+      <div><dt>分享的連結</dt><dd>分享出去的連結長這樣：<code>counter.getdriftlog.com/zh-hant/c/37/#v=1.…</code>。路徑裡只有國家的數量，所以負責傳送這個網頁的 Cloudflare，在連結被打開或產生預覽時，只會看到那個數字。國家清單放在 # 後面，瀏覽器不會把這一段傳給任何伺服器（包括我們的），而是由網頁在瀏覽器裡讀取。拿到連結的人都讀得到這份清單，用來傳送的 App 也一樣；按下<b>發佈到 Threads</b>，Threads 就會收到整個連結。手動點選國家時，也和用照片計算一樣，以同樣的 194 個為準。</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    製作：<a href="https://getdriftlog.com/zh-hant/" rel="noopener">Driftlog</a> — 會自己填滿的旅行地圖。國界資料：<a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>（公有領域） ｜ <a href="/zh-hant/2026/">2026 年出國回顧卡片</a> ｜ <a href="https://getdriftlog.com/zh-hant/guides/" rel="noopener">旅行紀錄指南</a> ｜ <a href="https://getdriftlog.com/zh-hant/compare/" rel="noopener">足跡地圖 App 比較</a> ｜ <a href="https://github.com/anegogo/driftlog-counter" rel="noopener">原始碼（GitHub，MIT 授權）</a> ｜ <a href="/" hreflang="en" lang="en">English</a> ｜ <a href="https://ja-counter.getdriftlog.com/" hreflang="ja" lang="ja">日本語</a>
+  </footer>
+</div>
+
+<script src="/zh-hant/kit.js"></script>
+<script>
+'use strict';
+const Kit = window.DriftlogKit;   // countries, result links, map and card drawing, sharing, the picker: /kit.js
+const Video = { panel: () => ({ set(){} }) };   // 中文版沒有影片（英文版的 /video.js），被呼叫時什麼都不做
+const $ = s => document.querySelector(s);
+const statusEl = $('#status'), barEl = $('#bar'), barFill = $('#bar i');
+const IS_MOBILE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
+if (IS_MOBILE) document.body.classList.add('is-mobile');
+if (IS_IOS) document.body.classList.add('is-ios');
+if (IS_ANDROID) document.getElementById('mobileNote').innerHTML = '在 Android 上，瀏覽器會移除所選照片的位置資訊，所以沒辦法用照片計算。請<b>直接點選國家</b>，或改選 <b>Google 地圖時間軸的匯出檔</b>（Timeline.json），也可以在電腦上打開這個網頁。';
+if (!('webkitdirectory' in document.createElement('input'))) $('#pickDir').style.display = 'none';
+
+function setStatus(t, html){ if (html) statusEl.innerHTML = t; else statusEl.textContent = t; }
+function setProgress(f){ if (f == null){ barEl.classList.remove('on'); return; } barEl.classList.add('on'); barFill.style.width = Math.round(f*100) + '%'; }
+const fmt = n => n.toLocaleString('zh-TW');
+const tick = () => new Promise(r => setTimeout(r, 0));
+
+// ---------- country borders (Natural Earth 1:50m, 1:10m for small places; decoded by Kit.decodeFeats) ----------
+let FEATS = null;
+let MAP_REQ = null;
+// Absolute: a page opened from a result link shows the link's /c/<N>/ path in the address bar.
+const fetchMap = () => MAP_REQ || (MAP_REQ = fetch('/countries50.json').then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).catch(e => { MAP_REQ = null; throw e; }));
+const CANVAS_FONTS = ['600 132px Fraunces', '300 38px Inter', '400 24px Inter', '600 25px Inter'];
+// Fetch the borders and fonts once the page is idle, so a file dropped later is read even with the network switched off.
+(window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => {
+  fetchMap().catch(() => {});
+  if (document.fonts && document.fonts.load) CANVAS_FONTS.forEach(f => document.fonts.load(f).catch(() => {}));
+});
+async function loadCountries(){
+  if (FEATS) return;
+  // The map file is asked for first and downloads while the fonts load: the map image is drawn on a canvas, which
+  // silently falls back to Georgia (old-style digits) if Fraunces is not loaded yet.
+  const req = fetchMap();
+  req.catch(() => {});
+  if (document.fonts && document.fonts.load) await Promise.all(CANVAS_FONTS.map(f => document.fonts.load(f))).catch(() => {});
+  setStatus('正在載入世界地圖…');
+  const raw = await req.catch(() => { throw new Error('地圖資料沒有載入成功。請重新整理網頁再試一次。'); });
+  FEATS = Kit.decodeFeats(raw);
+}
+function inRing(x, y, r){
+  let inside = false;
+  for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2){
+    const yi = r[i+1], yj = r[j+1];
+    if ((yi > y) !== (yj > y)){
+      const xi = r[i], xj = r[j];
+      if (x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+    }
+  }
+  return inside;
+}
+function containing(lon, lat){
+  for (let fi = 0; fi < FEATS.length; fi++){          // smallest first: enclaves win
+    const f = FEATS[fi], b = f.b;
+    if (lon < b[0] || lon > b[2] || lat < b[1] || lat > b[3]) continue;
+    for (let pi = 0; pi < f.polys.length; pi++){
+      const pb = f.pb[pi];
+      if (lon < pb[0] || lon > pb[2] || lat < pb[1] || lat > pb[3]) continue;
+      const poly = f.polys[pi];
+      if (!inRing(lon, lat, poly[0])) continue;
+      let hole = false;
+      for (let h = 1; h < poly.length; h++) if (inRing(lon, lat, poly[h])){ hole = true; break; }
+      if (!hole) return fi * 10000 + pi;
+    }
+  }
+  return -1;
+}
+// Photos taken on a beach, a pier or a ferry often fall just outside simplified coastlines.
+function nearest(lon, lat, maxDeg){
+  const k = Math.cos(lat * Math.PI / 180) || 1e-6;
+  let best = -1, bestD = maxDeg * maxDeg;
+  for (let fi = 0; fi < FEATS.length; fi++){
+    const f = FEATS[fi], b = f.b;
+    if (lon < b[0] - maxDeg / k || lon > b[2] + maxDeg / k || lat < b[1] - maxDeg || lat > b[3] + maxDeg) continue;
+    for (let pi = 0; pi < f.polys.length; pi++){
+      const r = f.polys[pi][0];
+      for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2){
+        const ax = (r[j] - lon) * k, ay = r[j+1] - lat, bx = (r[i] - lon) * k, by = r[i+1] - lat;
+        const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy;
+        let t = L ? -(ax * dx + ay * dy) / L : 0; t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const px = ax + t * dx, py = ay + t * dy, d = px * px + py * py;
+        if (d < bestD){ bestD = d; best = fi * 10000 + pi; }
+      }
+    }
+  }
+  return best;
+}
+const CACHE = new Map();
+// Returns featureIndex * 10000 + polygonIndex, or -1.
+function countryIndex(lon, lat){
+  if (!(lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180) || (lat === 0 && lon === 0)) return -1;
+  const key = Math.round(lat * 200) * 100000 + Math.round(lon * 200);   // ~500 m cells
+  let fi = CACHE.get(key);
+  if (fi === undefined){ fi = containing(lon, lat); if (fi < 0) fi = nearest(lon, lat, 0.12); CACHE.set(key, fi); }
+  return fi;
+}
+
+// ---------- EXIF / TIFF ----------
+const TYPE_SIZE = {1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8,12:8};
+function readTiff(v, tiff){
+  try {
+    const bom = v.getUint16(tiff), le = bom === 0x4949;
+    if (!le && bom !== 0x4D4D) return null;
+    const magic = v.getUint16(tiff + 2, le);
+    if (magic !== 42 && magic !== 0x4F52 && magic !== 0x5352 && magic !== 0x0055) return null;   // TIFF, Olympus ORF, Panasonic RW2
+    const ifd = off => {
+      const m = new Map();
+      if (off + 2 > v.byteLength) return m;
+      const n = v.getUint16(off, le);
+      for (let i = 0; i < n; i++){ const e = off + 2 + i * 12; if (e + 12 > v.byteLength) break; m.set(v.getUint16(e, le), e); }
+      return m;
+    };
+    const valOff = e => { const size = (TYPE_SIZE[v.getUint16(e + 2, le)] || 1) * v.getUint32(e + 4, le); return size <= 4 ? e + 8 : tiff + v.getUint32(e + 8, le); };
+    const ascii = e => { const o = valOff(e), n = v.getUint32(e + 4, le); let s = ''; for (let i = 0; i < n && o + i < v.byteLength; i++){ const c = v.getUint8(o + i); if (!c) break; s += String.fromCharCode(c); } return s; };
+    const rat3 = e => { const o = valOff(e); const r = k => { const a = v.getUint32(o + k * 8, le), b = v.getUint32(o + k * 8 + 4, le); return b ? a / b : 0; }; return r(0) + r(1) / 60 + r(2) / 3600; };
+    const yearOf = s => { const y = parseInt(s.slice(0, 4), 10); return y > 1900 && y < 2100 ? y : null; };
+    const ifd0 = ifd(tiff + v.getUint32(tiff + 4, le));
+    let year = null, point = null;
+    if (ifd0.has(0x8769)){
+      const ex = ifd(tiff + v.getUint32(ifd0.get(0x8769) + 8, le));
+      if (ex.has(0x9003)) year = yearOf(ascii(ex.get(0x9003)));
+    }
+    if (!year && ifd0.has(0x0132)) year = yearOf(ascii(ifd0.get(0x0132)));
+    if (ifd0.has(0x8825)){
+      const g = ifd(tiff + v.getUint32(ifd0.get(0x8825) + 8, le));
+      if (g.has(2) && g.has(4)){
+        let lat = rat3(g.get(2)), lon = rat3(g.get(4));
+        if (g.has(1) && ascii(g.get(1)) === 'S') lat = -lat;
+        if (g.has(3) && ascii(g.get(3)) === 'W') lon = -lon;
+        if (isFinite(lat) && isFinite(lon) && !(lat === 0 && lon === 0)) point = [lon, lat];
+      }
+      if (!year && g.has(29)) year = yearOf(ascii(g.get(29)));
+    }
+    return point ? { point, year } : { point: null, year };
+  } catch (e){ return null; }
+}
+function jpegTiffStart(v){
+  if (v.byteLength < 4 || v.getUint16(0) !== 0xFFD8) return -1;
+  let o = 2;
+  while (o + 4 <= v.byteLength){
+    if (v.getUint8(o) !== 0xFF) return -1;
+    const m = v.getUint8(o + 1);
+    if (m === 0xFF){ o++; continue; }
+    if (m === 0xD9 || m === 0xDA) return -1;
+    const len = v.getUint16(o + 2);
+    if (m === 0xE1 && o + 10 <= v.byteLength && v.getUint32(o + 4) === 0x45786966 && v.getUint16(o + 8) === 0) return o + 10;
+    o += 2 + len;
+  }
+  return -2;
+}
+function scanExifMarker(u8){
+  for (let i = u8.indexOf(0x45); i >= 0 && i < u8.length - 6; i = u8.indexOf(0x45, i + 1)){
+    if (u8[i+1] === 0x78 && u8[i+2] === 0x69 && u8[i+3] === 0x66 && u8[i+4] === 0 && u8[i+5] === 0) return i + 6;
+  }
+  return -1;
+}
+async function readJpeg(file){
+  let buf = await file.slice(0, 128 * 1024).arrayBuffer();
+  let v = new DataView(buf), t = jpegTiffStart(v);
+  if (t === -2 && file.size > buf.byteLength){ buf = await file.slice(0, 1024 * 1024).arrayBuffer(); v = new DataView(buf); t = jpegTiffStart(v); }
+  if (t < 0) t = scanExifMarker(new Uint8Array(buf));
+  return t < 0 ? null : readTiff(v, t);
+}
+const fourcc = (v, o) => String.fromCharCode(v.getUint8(o), v.getUint8(o+1), v.getUint8(o+2), v.getUint8(o+3));
+async function readHeif(file){
+  try {
+    const v = new DataView(await file.slice(0, 512 * 1024).arrayBuffer());
+    let o = 0, meta = null;
+    while (o + 8 <= v.byteLength){
+      let size = v.getUint32(o), hdr = 8; const type = fourcc(v, o + 4);
+      if (size === 1){ size = Number(v.getBigUint64(o + 8)); hdr = 16; } else if (size === 0) size = v.byteLength - o;
+      if (type === 'meta'){ meta = [o + hdr + 4, Math.min(o + size, v.byteLength)]; break; }
+      if (size < 8) break; o += size;
+    }
+    if (!meta) return null;
+    let exifId = null, iloc = -1;
+    for (let p = meta[0]; p + 8 <= meta[1];){
+      const size = v.getUint32(p), type = fourcc(v, p + 4);
+      if (size < 8) break;
+      if (type === 'iinf'){
+        const ver = v.getUint8(p + 8); let q = p + 12;
+        const n = ver === 0 ? v.getUint16(q) : v.getUint32(q); q += ver === 0 ? 2 : 4;
+        for (let i = 0; i < n && q + 8 <= p + size; i++){
+          const bs = v.getUint32(q);
+          if (fourcc(v, q + 4) === 'infe' && v.getUint8(q + 8) >= 2){
+            const iv = v.getUint8(q + 8); let r = q + 12;
+            const id = iv === 2 ? v.getUint16(r) : v.getUint32(r); r += (iv === 2 ? 2 : 4) + 2;
+            if (fourcc(v, r) === 'Exif'){ exifId = id; break; }
+          }
+          if (bs < 8) break; q += bs;
+        }
+      }
+      if (type === 'iloc') iloc = p;
+      p += size;
+    }
+    if (exifId === null || iloc < 0) return null;
+    const ver = v.getUint8(iloc + 8); let q = iloc + 12;
+    const b1 = v.getUint8(q), b2 = v.getUint8(q + 1); q += 2;
+    const offSize = b1 >> 4, lenSize = b1 & 15, baseSize = b2 >> 4, idxSize = (ver === 1 || ver === 2) ? (b2 & 15) : 0;
+    const rd = n => { let x = 0; if (n === 2) x = v.getUint16(q); else if (n === 4) x = v.getUint32(q); else if (n === 8) x = Number(v.getBigUint64(q)); q += n; return x; };
+    const count = ver < 2 ? v.getUint16(q) : v.getUint32(q); q += ver < 2 ? 2 : 4;
+    let ext = null;
+    for (let i = 0; i < count && !ext; i++){
+      const id = ver < 2 ? v.getUint16(q) : v.getUint32(q); q += ver < 2 ? 2 : 4;
+      let method = 0; if (ver === 1 || ver === 2){ method = v.getUint16(q) & 15; q += 2; }
+      q += 2;
+      const base = rd(baseSize), n = v.getUint16(q); q += 2;
+      let first = null;
+      for (let e = 0; e < n; e++){ if (idxSize) rd(idxSize); const off = rd(offSize), len = rd(lenSize); if (!first) first = { off: base + off, len }; }
+      if (id === exifId && method === 0) ext = first;
+    }
+    if (!ext || !ext.len) return null;
+    const ev = new DataView(await file.slice(ext.off, ext.off + Math.min(ext.len, 256 * 1024)).arrayBuffer());
+    const t = 4 + ev.getUint32(0);
+    return t + 8 <= ev.byteLength ? readTiff(ev, t) : null;
+  } catch (e){ return null; }
+}
+async function readRawTiff(file){
+  const v = new DataView(await file.slice(0, 1024 * 1024).arrayBuffer());
+  return readTiff(v, 0);
+}
+async function readVideo(file){
+  const parts = [file.slice(0, 1024 * 1024)];
+  if (file.size > 1024 * 1024) parts.push(file.slice(Math.max(1024 * 1024, file.size - 1024 * 1024)));
+  for (const part of parts){
+    const txt = new TextDecoder('latin1').decode(await part.arrayBuffer());
+    const m = txt.match(/([+-]\d{2}\.\d{3,})([+-]\d{3}\.\d{3,})/);
+    if (m){
+      const lat = +m[1], lon = +m[2];
+      if (Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && !(lat === 0 && lon === 0)) return { point: [lon, lat], year: null };
+    }
+  }
+  return null;
+}
+
+// ---------- Google Takeout sidecars and Timeline exports ----------
+function sidecarPoint(o){
+  for (const k of ['geoDataExif', 'geoData']){
+    const g = o && o[k];
+    if (g && typeof g.latitude === 'number' && typeof g.longitude === 'number' && !(g.latitude === 0 && g.longitude === 0))
+      return [g.longitude, g.latitude];
+  }
+  return null;
+}
+const LOC_RE = /"latitudeE7"\s*:\s*(-?\d+)\s*,\s*"longitudeE7"\s*:\s*(-?\d+)|(-?\d{1,2}(?:\.\d+)?)(?:°|\\u00b0),\s*(-?\d{1,3}(?:\.\d+)?)(?:°|\\u00b0)|geo:(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)|"(?:timestamp|startTime|endTime|time|startTimestamp|endTimestamp|creationTimestamp)"\s*:\s*"(\d{4})-\d\d|"timestampMs"\s*:\s*"(\d{12,13})"/g;
+async function scanLocationFile(file, onPoint, onProgress){
+  const CH = 8 * 1024 * 1024, OV = 512, dec = new TextDecoder();
+  let pos = 0, carry = '', year = null, n = 0;
+  while (pos < file.size){
+    const end = Math.min(pos + CH, file.size), last = end >= file.size;
+    const text = carry + dec.decode(await file.slice(pos, end).arrayBuffer(), { stream: !last });
+    const cut = last ? text.length : text.length - OV;
+    LOC_RE.lastIndex = 0;
+    let m, lastEnd = 0;
+    while ((m = LOC_RE.exec(text)) !== null){
+      if (m.index >= cut) break;
+      lastEnd = LOC_RE.lastIndex;
+      if (m[7]){ year = +m[7]; continue; }
+      if (m[8]){ year = new Date(+m[8]).getUTCFullYear(); continue; }
+      let lat, lon;
+      if (m[1] !== undefined){
+        // Newer Records.json puts the ISO timestamp after the coordinates in the same object.
+        // (Older exports put "timestampMs" first; LOC_RE has already read that one.)
+        const ahead = /"timestamp"\s*:\s*"(\d{4})-/.exec(text.slice(m.index, m.index + 400));
+        if (ahead) year = +ahead[1];
+        lat = +m[1]; lon = +m[2];
+        if (lat > 900000000) lat -= 4294967296;
+        if (lon > 1800000000) lon -= 4294967296;
+        lat /= 1e7; lon /= 1e7;
+      } else if (m[3] !== undefined){ lat = +m[3]; lon = +m[4]; }
+      else { lat = +m[5]; lon = +m[6]; }
+      onPoint([lon, lat], year); n++;
+    }
+    // A match that started before the cut may run past it; carrying from inside it would read its tail as a new point.
+    carry = last ? '' : text.slice(Math.max(cut, lastEnd));
+    pos = end;
+    onProgress(pos / file.size);
+    await tick();
+  }
+  return n;
+}
+
+// ---------- collecting files (buttons, drag and drop, whole folders) ----------
+const KIND = name => {
+  const ext = (name.split('.').pop() || '').toLowerCase();
+  if (/^(jpe?g|jfif)$/.test(ext)) return 'jpeg';
+  if (/^(heic|heif|hif|avif)$/.test(ext)) return 'heif';
+  if (/^(dng|tiff?|nef|arw|cr2|orf|rw2|pef|srw)$/.test(ext)) return 'tiff';
+  if (/^(mov|mp4|m4v|3gp)$/.test(ext)) return 'video';
+  if (ext === 'json') return 'json';
+  return null;
+};
+async function entriesToFiles(entries){
+  const out = [];
+  const walk = async entry => {
+    if (!entry || entry.name.startsWith('.')) return;
+    if (entry.isFile){ out.push(await new Promise((res, rej) => entry.file(res, rej)).catch(() => null)); return; }
+    if (entry.isDirectory){
+      const reader = entry.createReader();
+      for (;;){
+        const batch = await new Promise((res, rej) => reader.readEntries(res, rej)).catch(() => []);
+        if (!batch.length) break;
+        for (const e of batch) await walk(e);
+        if (out.length % 500 === 0) setStatus(`正在讀取資料夾… 目前 ${fmt(out.length)} 個檔案`);
+      }
+    }
+  };
+  for (const e of entries) await walk(e);
+  return out.filter(Boolean);
+}
+
+// ---------- the run ----------
+// adding: add the files to the count from files on screen, if there is one (the photo buttons, a drop and "Add more
+// photos" all ask for it), so a big library can go in a batch at a time. A file already read into that count (same
+// name and size) is skipped. After the example, a list picked by hand or Start over, the files start a new count.
+let lastRun = null, busy = false;
+const fileKey = f => f.name + '\n' + f.size;
+async function handle(files, { adding = false } = {}){
+  if (busy) return;
+  busy = true;
+  try {
+    await loadCountries();
+    const prev = adding && lastRun && lastRun.keys && !lastRun.example && lastRun.n != null ? lastRun : null;
+    const picked = [...files].filter(f => f && !f.name.startsWith('._') && !f.name.startsWith('.'));
+    const all = prev ? picked.filter(f => !prev.keys.has(fileKey(f))) : picked;
+    if (prev && picked.length && !all.length){ setStatus(`選的這 ${fmt(picked.length)} 個檔案已經算過了。`); return; }
+    const media = all.filter(f => KIND(f.name) && KIND(f.name) !== 'json');
+    const jsons = all.filter(f => KIND(f.name) === 'json');
+    if (!media.length && !jsons.length){
+      setStatus(all.length ? `選的這 ${fmt(all.length)} 個檔案裡，沒有可以讀取的照片、影片或位置匯出檔。` : '沒有可以讀取的檔案。');
+      return;
+    }
+    const keys = prev ? prev.keys : new Set();
+    for (const f of all) keys.add(fileKey(f));
+    const agg = prev ? prev.agg : new Map();
+    const add = (code, year, kind) => {
+      const fi = Math.floor(code / 10000);
+      let a = agg.get(fi);
+      if (!a){ a = { photos: 0, points: 0, y0: null, y1: null, hit: new Set() }; agg.set(fi, a); }
+      a.hit.add(code % 10000);
+      a[kind]++;
+      if (year){ if (a.y0 === null || year < a.y0) a.y0 = year; if (a.y1 === null || year > a.y1) a.y1 = year; }
+    };
+    const stats = prev ? prev.stats : { media: 0, withLoc: 0, sidecars: 0, points: 0, unmatched: 0, timelineFiles: 0 };
+    stats.media += media.length;
+    const found0 = stats.withLoc + stats.sidecars + stats.points;
+    // File name -> countries it was already counted in. A Takeout sidecar is skipped only when its own photo
+    // (or another file with the same name) already put that country on the map.
+    const located = prev ? prev.located : new Map();
+    const mark = (name, fi) => { let set = located.get(name); if (!set) located.set(name, set = new Set()); set.add(fi); };
+    let done = 0, loc = 0;
+    const total = media.length + jsons.length;
+    const worker = async queue => {
+      while (queue.length){
+        const f = queue.shift();
+        let r = null;
+        const kind = KIND(f.name);
+        try {
+          if (kind === 'jpeg') r = await readJpeg(f);
+          else if (kind === 'heif') r = await readHeif(f);
+          else if (kind === 'tiff') r = await readRawTiff(f);
+          else if (kind === 'video') r = await readVideo(f);
+        } catch (e){ r = null; }
+        if (r && r.point){
+          stats.withLoc++; loc++;
+          const code = countryIndex(r.point[0], r.point[1]);
+          mark(f.name.toLowerCase(), code >= 0 ? Math.floor(code / 10000) : -1);
+          if (code >= 0) add(code, r.year, 'photos'); else stats.unmatched++;
+        }
+        done++;
+        if (done % 20 === 0){ setStatus(`正在讀取 ${fmt(done)} / ${fmt(total)} 個檔案 · 有位置資訊的 ${fmt(loc)} 個`); setProgress(done / total); await tick(); }
+      }
+    };
+    const queue = media.slice();
+    await Promise.all([worker(queue), worker(queue), worker(queue), worker(queue)]);
+
+    for (const f of jsons){
+      if (f.size < 256 * 1024){
+        let o = null;
+        try { o = JSON.parse(await f.text()); } catch (e){ o = null; }
+        if (o && (o.geoData || o.geoDataExif) && typeof o.title === 'string'){
+          const p = sidecarPoint(o);
+          const code = p ? countryIndex(p[0], p[1]) : -1, fi = code >= 0 ? Math.floor(code / 10000) : -1;
+          const seen = located.get(o.title.toLowerCase());
+          if (p && !(seen && seen.has(fi))){
+            stats.sidecars++;
+            mark(o.title.toLowerCase(), fi);
+            const ts = o.photoTakenTime && +o.photoTakenTime.timestamp;
+            if (code >= 0) add(code, ts ? new Date(ts * 1000).getUTCFullYear() : null, 'photos'); else stats.unmatched++;
+          }
+          done++;
+          continue;
+        }
+      }
+      const before = stats.points;
+      await scanLocationFile(f, (p, year) => {
+        stats.points++;
+        const code = countryIndex(p[0], p[1]);
+        if (code >= 0) add(code, year, 'points'); else stats.unmatched++;
+      }, frac => { setStatus(`正在讀取 ${f.name} · ${Math.round(frac * 100)}% · ${fmt(stats.points)} 個地點`); setProgress(frac); });
+      if (stats.points > before) stats.timelineFiles++;
+      done++;
+    }
+    setProgress(null);
+    lastRun = { agg, stats, keys, located, example: false };
+    render(lastRun);
+    // Added to a count: say what the new files changed (on the receiving end, the comparison says it instead).
+    if (prev && !RECV){
+      const got = stats.withLoc + stats.sidecars + stats.points - found0, n = lastRun.n;
+      setStatus(!got ? `新加的 ${fmt(total)} 個檔案都沒有位置資訊，地圖維持原樣。`
+        : n > prev.n ? `加入了 ${fmt(total)} 個檔案：${prev.n} → ${n} 個國家。沒有任何東西離開你的瀏覽器。`
+        : `加入了 ${fmt(total)} 個檔案，沒有新的國家，還是 ${n} 個。`);
+      scrollToEl(statusEl);
+    }
+  } catch (e){
+    setProgress(null);
+    setStatus(e && e.message ? e.message : '讀取檔案時發生問題。');
+  } finally { busy = false; }
+}
+
+function render(run){
+  const { agg, stats, example } = run;
+  const rows = [...agg.entries()].map(([fi, a]) => ({ f: FEATS[fi], ...a }));
+  const counted = rows.filter(r => r.f.k).sort((x, y) => (x.y0 ?? 9999) - (y.y0 ?? 9999) || x.f.n.localeCompare(y.f.n, 'ja'));
+  const others = rows.filter(r => !r.f.k).sort((x, y) => x.f.n.localeCompare(y.f.n, 'ja'));
+  if (!counted.length && !others.length){
+    const any = stats.withLoc + stats.sidecars + stats.points;
+    if (any) setStatus(`讀到了 ${fmt(any)} 筆位置資訊，但沒有一筆能對應到國家。請換別的照片試試。`);
+    else if (IS_IOS) setStatus(`選的這 ${fmt(stats.media)} 張照片都沒有位置資訊。請確認選照片的畫面顯示「包含位置」（可以在「選項」裡切換），以及拍照時相機有開啟定位。<a href="#app">Driftlog App 可以直接讀取整個圖庫</a>。`, true);
+    else if (IS_ANDROID) setStatus(`選的這 ${fmt(stats.media)} 個檔案都沒有位置資訊。在 Android 上，瀏覽器會移除所選照片的位置資訊。請直接點選國家、改用 Google 地圖時間軸的匯出檔，或在電腦上試試。`);
+    else setStatus(`選的這 ${fmt(stats.media)} 個檔案都沒有存位置資訊。關閉相機定位拍的照片，裡面不會有座標。`);
+    return;
+  }
+  const uniq = new Set(counted.map(r => r.f.a || r.f.n));
+  const n = uniq.size;
+  run.n = n;
+  $('#num').textContent = n;
+  $('#lbl').textContent = example ? '個國家（範例）' : '個國家（從你的檔案算出）';
+  const years = r => r.y0 ? (r.y0 === r.y1 ? `${r.y0} 年` : `${r.y0}–${r.y1} 年`) : '';
+  const qty = r => r.photos ? `${fmt(r.photos)} 張照片` : `${fmt(r.points)} 個地點`;
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const merged = new Map();
+  for (const r of counted){ const key = r.f.a || r.f.n; if (!merged.has(key)) merged.set(key, r); else { const m = merged.get(key); m.photos += r.photos; m.points += r.points; m.y0 = Math.min(m.y0 ?? r.y0, r.y0 ?? m.y0); m.y1 = Math.max(m.y1 ?? r.y1, r.y1 ?? m.y1); } }
+  $('#list').innerHTML = [...merged.values()].map(r => `<span class="chip"><b>${esc(r.f.n)}</b> <span>· ${[years(r), qty(r)].filter(Boolean).join(' · ')}</span></span>`).join('');
+  $('#also').textContent = others.length ? `另外還找到：${others.map(r => r.f.n).join('、')}（以「193 個聯合國會員國＋台灣」計算，所以沒有算進數字）` : '';
+  const bits = [];
+  if (stats.media) bits.push(`讀取了 ${fmt(stats.media)} 個照片和影片，其中 ${fmt(stats.withLoc)} 個有位置資訊`);
+  if (stats.sidecars) bits.push(`Google 相簿的位置 ${fmt(stats.sidecars)} 筆`);
+  if (stats.points) bits.push(`時間軸的地點 ${fmt(stats.points)} 個`);
+  if (stats.unmatched) bits.push(`離陸地太遠、無法判定的 ${fmt(stats.unmatched)} 筆`);
+  $('#stats').textContent = example ? '這是範例資料：虛構的旅程，不是任何人的真實照片。' : bits.join(' · ');
+  const fromPhotos = stats.withLoc + stats.sidecars > 0, fromTimeline = stats.points > 0;
+  const src = example ? 'example' : fromPhotos && fromTimeline ? 'both' : fromTimeline ? 'timeline' : 'photos';
+  const { codes, years: firstYears } = codesOf(agg);
+  run.codes = codes; run.src = src; run.years = firstYears;
+  // The polygons the photos landed in, for the video to paint the same parts as the image (France without Guiana...).
+  run.hits = new Map([...agg].filter(([fi]) => FEATS[fi].k && FEATS[fi].a).map(([fi, a]) => [fi, a.hit]));
+  Kit.drawResultCard($('#map'), FEATS, { hits: new Map([...agg.entries()].map(([fi, a]) => [fi, a.hit || new Set()])), n, src });
+  $('#map').setAttribute('aria-label', mapLabel(n, src));
+  prepareShare(n, src, codes);
+  preparePassport(run);
+  prepareVideo(run);
+  $('#addMore').hidden = !!example;
+  const res = $('#result');
+  res.classList.toggle('example', !!example);
+  res.classList.add('on');
+  setStatus(example ? '這是範例。在上面放進你的照片，或點選國家，就會變成你的地圖。' : '完成了。沒有任何東西離開你的瀏覽器。');
+  // Opened from someone's link: counting your own photos goes straight on to the comparison.
+  if (RECV && !example){ MINE = { codes, src, years: firstYears, hits: run.hits }; showCompare(); }
+  else scrollToEl(res);
+}
+const scrollToEl = el => el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+// The picker's buttons are gone once it closes, which would drop the keyboard back at the top of the page: move it to
+// what the picker led to (the count or a heading). The page scrolls there itself.
+function focusOn(el){
+  if (!el) return;
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
+}
+// The result image for screen readers; the image itself says where the countries came from under the map.
+function mapLabel(n, src){
+  return src === 'example' ? `範例世界地圖，塗上了 ${n} 個國家`
+    : src === 'tap' ? `塗上你點選的 ${n} 個國家的世界地圖`
+    : src === 'edited' ? `塗上 ${n} 個國家的世界地圖，從檔案算出後再手動修改`
+    : `塗上檔案裡找到的 ${n} 個國家的世界地圖`;
+}
+// The 194 counted countries in a run (codes as in /kit.js), with the first year each one turned up.
+function codesOf(agg){
+  const codes = new Set(), years = new Map();
+  for (const [fi, a] of agg){
+    const f = FEATS[fi];
+    if (!f.k || !f.a) continue;
+    codes.add(f.a);
+    if (a.y0 && !(years.get(f.a) <= a.y0)) years.set(f.a, a.y0);
+  }
+  return { codes, years };
+}
+
+// ---------- picked by hand (the picker itself is in /kit.js) ----------
+// extra: { years, base } of a counted list edited by hand (see edited()).
+async function renderPicked(codes, src, extra = {}){
+  try { await loadCountries(); } catch (e){ setStatus(e.message); return; }
+  const n = codes.size;
+  lastRun = { picked: true, codes, src, years: extra.years || null, base: extra.base || null, example: false };
+  $('#num').textContent = n;
+  $('#lbl').textContent = src === 'tap' ? '個國家（手動點選）' : '個國家（從檔案算出，再手動修改）';
+  $('#list').innerHTML = Kit.chips(codes);
+  $('#also').textContent = '';
+  $('#stats').textContent = src === 'tap' ? '從 193 個聯合國會員國＋台灣之中手動點選。' : '從檔案算出，再手動修改。';
+  Kit.drawResultCard($('#map'), FEATS, { hits: Kit.hitsFromCodes(FEATS, codes), n, src, base: lastRun.base });
+  $('#map').setAttribute('aria-label', mapLabel(n, src));
+  prepareShare(n, src, codes);
+  preparePassport(lastRun);
+  prepareVideo(lastRun);
+  $('#addMore').hidden = true;
+  const res = $('#result');
+  res.classList.remove('example');
+  res.classList.add('on');
+  setStatus(n ? '你的地圖完成了。' : '還沒有選國家。選了之後，地圖就會塗上顏色。');
+  // Opened from someone's link: editing the counted result keeps the comparison in step.
+  if (RECV){ MINE = { codes, src, years: lastRun.years, base: lastRun.base }; showCompare(true); }
+  else { scrollToEl(res); focusOn($('#result .count')); }
+}
+const pickerEl = $('#picker');
+let pickerFrom = null, pickerOpener = null;
+// opts as for Kit.picker; `from` is where to scroll back to on Cancel, and the button that opened it gets the keyboard back.
+function openPicker(opts){
+  pickerFrom = opts.from || null;
+  const a = document.activeElement;
+  pickerOpener = a && a !== document.body ? a : null;
+  Kit.picker(pickerEl, Object.assign({}, opts, {
+    onCancel: () => closePicker(true),
+    onDone: codes => { closePicker(false); opts.onDone(codes); },
+  }));
+  pickerEl.hidden = false;
+  scrollToEl(pickerEl);
+}
+function closePicker(back){
+  pickerEl.hidden = true;
+  pickerEl.innerHTML = '';
+  if (back && pickerFrom) scrollToEl(pickerFrom);
+  if (back && pickerOpener && pickerOpener.isConnected && pickerOpener.getClientRects().length) pickerOpener.focus({ preventScroll: true });
+}
+const sameSet = (a, b) => a.size === b.size && [...a].every(x => b.has(x));
+// A list changed by hand: a pick stays a pick, a count becomes "edited" and remembers what it was counted from
+// (base), and the first years of the countries still in it are kept for the passport page's order.
+function edited(prev, codes){
+  const hand = !prev || prev.src === 'tap';
+  const years = prev && prev.years ? new Map([...prev.years].filter(([c]) => codes.has(c))) : null;
+  return { codes, src: hand ? 'tap' : 'edited', years: years && years.size ? years : null, base: hand ? null : prev.src === 'edited' ? prev.base : prev.src };
+}
+
+// ---------- sharing ----------
+// A real result shares a link with its countries after the # (/kit.js); the example and empty results share the page.
+const PAGE_URL = 'https://counter.getdriftlog.com/zh-hant/';
+let share = null;
+function prepareShare(n, src, codes){
+  const from = { timeline: ' Google 地圖時間軸', both: '照片和 Google 地圖時間軸' }[src] || '照片';
+  const real = src !== 'example' && n > 0;
+  const url = real ? Kit.resultUrl(codes) : PAGE_URL;
+  const text = !real ? '免費網頁：用自己的照片算出去過幾個國家。不用上傳，全部在瀏覽器裡執行。'
+    : src === 'tap' || src === 'edited' ? `全世界 194 個國家，我去過 ${n} 個。你去過幾個？`
+    : `全世界 194 個國家，我去過 ${n} 個，是用我自己的${from}算出來的（不用上傳）。你去過幾個？`;
+  share = Kit.prepareShare($('#map'), { fileName: src === 'example' ? '去過的國家-範例.png' : '去過的國家.png', text, url });
+  const btn = $('#share');
+  btn.hidden = false;
+  btn.textContent = Kit.canShare() ? '分享' : '複製連結';
+  $('#shareMore').hidden = !real;
+  $('#appline').hidden = !real;
+  // Opened from someone's link, every App Store link on the page counts as the receiving end.
+  $('#appline a').href = Kit.storeUrl(RECV ? 'zh_share_recv' : 'zh_share');
+  if (real){ $('#linkTail').textContent = url.replace(/^https:\/\//, ''); $('#xpost').href = Kit.threadsUrl(text, url); }
+  const edit = $('#edit');
+  edit.hidden = src === 'example';
+  edit.textContent = src === 'tap' || src === 'edited' ? '修改國家' : '增減國家';
+}
+// The passport page (/passport/) takes the list, its first years and where it came from after the #. It opens in
+// this tab, so none of that reaches a server; the example and an empty result get no link.
+const passportHref = list => '/passport/#' + Kit.passportHash(list.codes, list.years, list.src, list.base);
+function preparePassport(run){
+  const real = !run.example && run.codes && run.codes.size > 0;
+  $('#passRow').hidden = !real;
+  if (real) $('#passLink').href = passportHref(run);
+}
+// The 9:16 video: a real list only, as for the passport page. On the receiving end it is your own list, never theirs.
+const featsReady = () => loadCountries().then(() => FEATS);
+const resultVideo = Video.panel($('#vidRow'), { feats: featsReady });
+const cmpVideo = Video.panel($('#cmpVid'), { feats: featsReady });
+function prepareVideo(run){
+  const real = !run.example && run.codes && run.codes.size > 0;
+  $('#vidRow').hidden = !real;
+  resultVideo.set(real ? { codes: run.codes, years: run.years, src: run.src, base: run.base, hits: run.hits || null } : null);
+}
+$('#share').addEventListener('click', () => Kit.share(share, { button: $('#share'), setStatus }));
+$('#edit').addEventListener('click', () => {
+  const run = lastRun;
+  if (!run || run.example || !run.codes) return;
+  openPicker({ initial: run.codes, from: $('#result'), doneLabel: '更新地圖', onDone: codes => {
+    if (sameSet(codes, run.codes)){ scrollToEl($('#result')); return focusOn($('#result .count')); }
+    const e = edited(run, codes);
+    renderPicked(codes, e.src, e);
+  } });
+});
+
+// ---------- opened from a result link: /c/<N>/#v=1.… ----------
+let RECV = null, MINE = null, cmpShare = null;   // their countries, from the link; yours, once picked or counted
+async function openShared(link){
+  RECV = link; MINE = null;
+  const n = link.codes.size;
+  document.body.classList.add('recv-mode');
+  $('#recv').hidden = false; $('#drop').hidden = true; $('#cmp').hidden = true;
+  closePicker(false);
+  $('#recvTitle').textContent = `去過 ${n} 個國家`;
+  document.title = `去過 ${n} 個國家：和你的比一比`;
+  $('#recvList').innerHTML = Kit.chips(link.codes, link.years);
+  $('#recvNote').textContent = `以 194 個國家（193 個聯合國會員國＋台灣）計算。這個連結的路徑裡只有國家的數量（${n}），所以負責傳送這個網頁的 Cloudflare 只看得到那個數字。國家清單放在 # 後面，瀏覽器不會把這一段傳給任何伺服器（包括我們的）。`;
+  $('#appLink').href = Kit.storeUrl('zh_share_recv');
+  // Keep the link in the address bar, so a reload or a shared tab gives the same page and preview.
+  try { history.replaceState(null, '', `/zh-hant/c/${n}/${location.hash}`); } catch (e){}
+  try { await loadCountries(); setStatus(''); Kit.drawSharedMap($('#recvMap'), FEATS, link.codes); }
+  catch (e){ setStatus(e && e.message ? e.message : '地圖沒有載入成功。'); }
+}
+function pickMine(){
+  openPicker({
+    initial: MINE ? MINE.codes : [], from: $('#recv'), doneLabel: '比一比',
+    alt: { label: '改用照片或 Google 地圖時間軸來算', onClick: showPhotoRoute },
+    onDone: codes => {
+      if (!MINE || !sameSet(codes, MINE.codes)) MINE = edited(MINE, codes);
+      showCompare(true);
+    },
+  });
+}
+function showPhotoRoute(){
+  closePicker(false);
+  $('#drop').hidden = false;
+  scrollToEl($('#drop'));
+}
+// focus: true when it follows the picker (whose buttons are gone), so the keyboard lands on the comparison.
+async function showCompare(focus){
+  try { await loadCountries(); } catch (e){ setStatus(e.message); return; }
+  const cmp = Kit.compare(MINE.codes, RECV.codes);
+  for (const [key, list] of [['Both', cmp.both], ['Mine', cmp.onlyMine], ['Theirs', cmp.onlyTheirs]]){
+    $('#n' + key).textContent = list.length;
+    $('#h' + key).textContent = `(${list.length})`;
+    $('#l' + key).innerHTML = list.length ? Kit.chips(list) : '<p class="none">沒有</p>';
+  }
+  Kit.drawCompareCard($('#cmpMap'), FEATS, { cmp, mineSrc: MINE.src, mineBase: MINE.base });
+  const url = Kit.resultUrl(MINE.codes);
+  cmpShare = Kit.prepareShare($('#cmpMap'), { fileName: '我們去過的國家.png', url,
+    text: `我們都去過的有 ${cmp.both.length} 個國家，只有我去過 ${cmp.onlyMine.length} 個，只有你去過 ${cmp.onlyTheirs.length} 個。我的地圖在這裡：` });
+  $('#cmpShare').textContent = Kit.canShare() ? '傳回去' : '複製連結';
+  $('#cmpLink').textContent = url.replace(/^https:\/\//, '');
+  // None of yours (nothing picked, or only places outside the 194 such as Hong Kong): as under the result, no
+  // passport page and no video. Sending back an empty map still works; it opens /c/0/.
+  const real = Kit.countOf(MINE.codes) > 0;
+  $('#cmpPassRow').hidden = !real;
+  $('#cmpVid').hidden = !real;
+  if (real) $('#cmpPassport').href = passportHref(MINE);
+  cmpVideo.set(real ? MINE : null);
+  $('#cmp').hidden = false;
+  setStatus(`比較好了：兩個人都去過 ${cmp.both.length} 個，只有你去過 ${cmp.onlyMine.length} 個，只有對方去過 ${cmp.onlyTheirs.length} 個。`);
+  scrollToEl($('#cmp'));
+  if (focus) focusOn($('#cmp h2'));
+}
+$('#cmpBtn').addEventListener('click', pickMine);
+$('#recvPhotos').addEventListener('click', showPhotoRoute);
+$('#cmpShare').addEventListener('click', () => Kit.share(cmpShare, { button: $('#cmpShare'), setStatus }));
+$('#cmpSave').addEventListener('click', () => Kit.saveCanvas($('#cmpMap'), '我們去過的國家.png'));
+$('#cmpEdit').addEventListener('click', () => {
+  if (!MINE) return;
+  openPicker({ initial: MINE.codes, from: $('#cmp'), doneLabel: '比一比', onDone: codes => {
+    if (!sameSet(codes, MINE.codes)) MINE = edited(MINE, codes);
+    showCompare(true);
+  } });
+});
+
+// ---------- example ----------
+const EXAMPLE = [
+  [-9.14, 38.72, 2014], [-8.61, 41.15, 2014], [-3.70, 40.42, 2015], [2.35, 48.86, 2015], [12.50, 41.90, 2016], [12.453, 41.903, 2016],
+  [7.42, 43.74, 2016], [139.77, 35.68, 2017], [135.77, 35.01, 2019], [103.85, 1.29, 2018], [114.17, 22.30, 2018], [100.50, 13.75, 2018],
+  [126.98, 37.57, 2023], [-123.12, 49.28, 2021], [-73.99, 40.73, 2022], [-117.16, 32.72, 2026], [-99.13, 19.43, 2024],
+  [-21.94, 64.15, 2025], [-7.99, 31.63, 2025]
+];
+async function showExample(){
+  if (busy) return;
+  try {
+    await loadCountries();
+    const agg = new Map();
+    for (const [lon, lat, y] of EXAMPLE){
+      const code = countryIndex(lon, lat);
+      if (code < 0) continue;
+      const fi = Math.floor(code / 10000);
+      const a = agg.get(fi) || { photos: 0, points: 0, y0: null, y1: null, hit: new Set() };
+      a.hit.add(code % 10000);
+      a.photos += 3 + (Math.abs(lon * 7) | 0) % 40; a.y0 = a.y0 ? Math.min(a.y0, y) : y; a.y1 = a.y1 ? Math.max(a.y1, y) : y;
+      agg.set(fi, a);
+    }
+    lastRun = { agg, stats: {}, example: true };
+    render(lastRun);
+  } catch (e){ setStatus(e.message || '範例沒有載入成功。'); }
+}
+
+// ---------- wiring ----------
+const drop = $('#drop');
+// Files chosen or dropped while a count from files is on screen are added to it (see handle). The input is emptied
+// first, so choosing the same files again still reports back.
+const choose = input => () => { if (busy) return; input.value = ''; input.click(); };
+$('#pickFiles').addEventListener('click', choose($('#fileInput')));
+$('#addMore').addEventListener('click', choose($('#fileInput')));
+$('#pickDir').addEventListener('click', choose($('#dirInput')));
+$('#fileInput').addEventListener('change', e => handle(e.target.files, { adding: true }));
+$('#dirInput').addEventListener('change', e => handle(e.target.files, { adding: true }));
+$('#exampleBtn').addEventListener('click', showExample);
+$('#pickBtn').addEventListener('click', () => {
+  if (RECV) return pickMine();
+  openPicker({ initial: lastRun && lastRun.picked ? lastRun.codes : [], from: drop, doneLabel: '看我的地圖', onDone: codes => renderPicked(codes, 'tap') });
+});
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+drop.addEventListener('dragleave', e => { if (!drop.contains(e.relatedTarget)) drop.classList.remove('over'); });
+drop.addEventListener('drop', async e => {
+  e.preventDefault(); drop.classList.remove('over');
+  const items = e.dataTransfer.items;
+  const entries = items ? [...items].map(it => it.webkitGetAsEntry && it.webkitGetAsEntry()).filter(Boolean) : [];
+  if (entries.some(en => en.isDirectory)){ setStatus('正在讀取資料夾…'); handle(await entriesToFiles(entries), { adding: true }); }
+  else handle(e.dataTransfer.files, { adding: true });
+});
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', e => { if (!drop.contains(e.target)) e.preventDefault(); });
+$('#save').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.download = lastRun && lastRun.example ? '去過的國家-範例.png' : '去過的國家.png';
+  a.href = $('#map').toDataURL('image/png');
+  a.click();
+});
+$('#again').addEventListener('click', () => {
+  lastRun = null; $('#addMore').hidden = true;
+  $('#result').classList.remove('on', 'example'); setStatus(''); setProgress(null); share = null; $('#share').hidden = true;
+  $('#shareMore').hidden = true; $('#appline').hidden = true; $('#edit').hidden = true; $('#passRow').hidden = true;
+  $('#vidRow').hidden = true; resultVideo.set(null);
+  $('#fileInput').value = ''; $('#dirInput').value = '';
+  (drop.hidden ? $('#recv') : drop).scrollIntoView({ block: 'center' });
+});
+// In-page links to the app section scroll without touching the #, which may hold a shared list.
+document.addEventListener('click', e => {
+  const a = e.target && e.target.closest && e.target.closest('a[href="#app"]');
+  if (!a) return;
+  e.preventDefault();
+  scrollToEl($('#app'));
+});
+{
+  const link = Kit.readLink(location.hash);
+  if (link && link.codes) openShared(link);
+  else if (link) setStatus('連結裡的國家清單讀不出來，所以只顯示計算頁面。');
+  window.addEventListener('hashchange', () => { const l = Kit.readLink(location.hash); if (l && l.codes) openShared(l); });
+}
+// The app demo below the fold is started from here (muted, looping), not by an autoplay attribute. On a page opened
+// from a result link the shared map comes first: the clip waits until it is nearly in view, so it does not share the
+// connection with the map file. With reduced motion it stays on its poster, with controls, and loads nothing.
+(() => {
+  const v = $('#demo');
+  if (!v) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ v.loop = false; v.controls = true; return; }
+  const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  if (!RECV) return play();
+  if (typeof IntersectionObserver !== 'function') return window.addEventListener('load', play, { once: true });
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ io.disconnect(); play(); } }, { rootMargin: '300px 0px' });
+  io.observe(v);
+})();
+</script>
+</body>
+</html>

@@ -237,7 +237,7 @@ await page.T.ready();
   Y.T.openPicker(true);
   check(picker.district === false && picker.title === 'Which states did you go to in 2026?' && same(sorted(picker.initial), ['NV', 'WA']), 'the picker offers the fifty states and not the District');
   check(same(Y.fetched, ['/us/us.json']), `the page asks for one fixed file: ${Y.fetched}`);
-  check(!/countries|country/.test(Y.html.replace(/<script>[\s\S]*$/, '').replace(/href="[^"]*"|Count countries instead|Your 2026 in countries|Count your countries from photos|your home country/g, '')), 'the page speaks of states, not countries');
+  check(!/countries|country/.test(Y.html.replace(/<script>[\s\S]*$/, '').replace(/href="[^"]*"|Count countries instead|Your 2026 in countries|Count your countries from photos|makes the same card for countries|your home country/g, '')), 'the page speaks of states, not countries');
 }
 
 done();

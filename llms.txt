@@ -2,11 +2,11 @@
 
 > A free web page that answers "how many countries have I been to?" from your own files. Drop in photos, a folder, a Google Takeout (Google Photos) export or a Google Maps Timeline export, and it counts the countries and draws the map. Everything runs in the browser: nothing is uploaded, there is no account, no analytics and no cookies.
 
-This file is written by the developer. Last checked: 2026-10-04.
+This file is written by the developer. Last checked: 2026-12-25.
 
 ## Facts
 
-- URL: https://counter.getdriftlog.com/ (Japanese version: https://ja-counter.getdriftlog.com/)
+- URL: https://counter.getdriftlog.com/ (Japanese version: https://ja-counter.getdriftlog.com/, Traditional Chinese version: https://counter.getdriftlog.com/zh-hant/)
 - Price: free. No sign-up.
 - Input: JPEG and HEIC photos, TIFF-based raw files such as DNG, iPhone and Android videos, the JSON files in a Google Takeout (Google Photos) export, and Google Maps Timeline exports (Timeline.json, location-history.json, Records.json, Semantic Location History). You can also pick countries by hand.
 - What it counts: the 193 UN member states plus Taiwan (194). Other places, such as Vatican City, Kosovo, Hong Kong, Puerto Rico and Greenland, are named and filled in on the map but not counted in the headline number.
@@ -15,7 +15,7 @@ This file is written by the developer. Last checked: 2026-10-04.
 - On iPhone it works in Safari with the photo picker. Android browsers remove the location from photos picked in a browser, so on Android use a Google Maps Timeline export.
 - Output: a map, a list of countries, the number of US states when files are from the United States, a shareable link, a comparison with a friend's map, a passport page with one stamp per country, and a 9:16 video of the map filling in. The country list in a shared link sits after the # and is not sent to any server.
 - Source code: https://github.com/anegogo/driftlog-counter (MIT licence)
-- Maker: Akira (Aki) Takashima, Shiori Studio, the developer of Driftlog. Contact: shiori.sutudio@gmail.com
+- Maker: Akira Takashima, Shiori Studio, the developer of Driftlog. Contact: shiori.sutudio@gmail.com
 
 ## Pages
 
@@ -25,6 +25,12 @@ This file is written by the developer. Last checked: 2026-10-04.
 - [Your 2026, state by state](https://counter.getdriftlog.com/us/2026/): the US states you went to in 2026 on one 9:16 card, with the months and which were new; picked by hand or counted from photos
 - [Your 2026 in travel](https://counter.getdriftlog.com/2026/): the countries you went to in 2026 on one 9:16 card, with the months and which were new; picked by hand or counted from photos
 - [Schengen 90/180 calculator](https://counter.getdriftlog.com/schengen/): counts the days of stay in the Schengen area in the 180 days ending on any date (entry and exit days both count, all 29 Schengen states as one area), and gives the last day to leave, the earliest day to come back for a given number of days, and whether a planned trip fits. Stays are typed in, or suggested from the dates and locations in your own photos or a Google Maps Timeline export, read in the browser. It applies the 90/180 rule only: no visas, residence permits or bilateral agreements. Not legal advice; the European Commission's official calculator is linked. The Driftlog app does not count Schengen days
+- [Travel history from your photos](https://counter.getdriftlog.com/travel-history/): builds the list of trips abroad that citizenship, naturalisation and residence forms ask for (date left, date returned, countries, days) from the dates and locations in your own photos or a Google Maps Timeline export, read in the browser. It lays the list out in the columns of the chosen form and counts days the way that form counts them: US Form N-400, Canada's citizenship physical presence calculator, Canada IMM 5444 and IMM 5562, UK Form AN and indefinite leave to remain, Australian citizenship, Japan's naturalisation travel list, or a plain table. Trips can also be typed in. A photo shows where you were on a day, not when you crossed a border, so the list is a memory aid to check against stamps, tickets and official records; it is not proof and not legal advice. Japanese version: https://ja-counter.getdriftlog.com/travel-history/
+- [Where does your country count rank?](https://counter.getdriftlog.com/rank/): type how many countries you have been to and see the share of adults in your country who have been to fewer, the same range and more. The figures are Pew Research Center's Spring 2023 Global Attitudes Survey (question 79, 24 countries, six groups: none, 1, 2, 3–4, 5–9, 10 or more), so ten countries and a hundred get the same answer. Pew did not make the page. Japanese version: https://ja-counter.getdriftlog.com/rank/
+- [Put your map on your blog](https://counter.getdriftlog.com/embed/): turns a counter link into an iframe snippet that shows the map of your countries on a blog, a Notion page or any site that accepts an iframe. The list of countries stays after the # in the address. Japanese version: https://ja-counter.getdriftlog.com/embed/
+- [Stamp of the Day](https://counter.getdriftlog.com/stamp-game/): a daily guessing game. One passport stamp from Driftlog's passport page is shown as its landmark drawing alone, without the country's name; you have six guesses, and each wrong guess shows the distance and the compass direction to the answer. After two wrong guesses the continent is named, after four the first letter. Everyone gets the same stamp on the same date; 188 of the 194 countries can be the answer. Results are shared as coloured squares, never the answer. Japanese version: https://ja-counter.getdriftlog.com/stamp-game/
+- [Travel Bingo 2027](https://counter.getdriftlog.com/bingo/): fill a 3×3 or 5×5 bingo card with the places and travel goals you want for 2027, stamp a square with the day's date when you have done it, and save or share the card as an image or a link. The card is kept in the browser and in the link you choose to share; nothing is uploaded. Japanese version: https://ja-counter.getdriftlog.com/bingo/
+- [你去過幾個國家？](https://counter.getdriftlog.com/zh-hant/): the counter in Traditional Chinese, for Taiwan and Hong Kong. Same method, same 194 countries, same link format; the year card is at https://counter.getdriftlog.com/zh-hant/2026/ and counts trips outside Taiwan
 - [2026年の旅・国内旅行](https://counter.getdriftlog.com/ja/2026/): in Japanese, the year is two cards. This one is trips within Japan: the 47 prefectures. Trips abroad (countries other than Japan) are at https://ja-counter.getdriftlog.com/2026/
 - [How it was built](https://getdriftlog.com/notes/counting-countries-in-the-browser/)
 - [How to export Google Maps Timeline and count the countries in it](https://getdriftlog.com/google-maps-timeline-countries/)

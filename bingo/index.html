@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Travel Bingo 2027 — a bingo card of the places you want to go</title>
+<link rel="icon" type="image/png" href="/img/icon-64.png" />
+<link rel="apple-touch-icon" href="/img/icon-180.png" />
+<meta name="description" content="Fill a 3×3 or 5×5 bingo card with the places and travel goals you want for 2027, stamp each square when you've done it, and save or share the card as an image. Free, no account. It runs in your browser and nothing is uploaded." />
+<link rel="canonical" href="https://counter.getdriftlog.com/bingo/" />
+<link rel="alternate" hreflang="en" href="https://counter.getdriftlog.com/bingo/" />
+<link rel="alternate" hreflang="ja" href="https://ja-counter.getdriftlog.com/bingo/" />
+<link rel="alternate" hreflang="x-default" href="https://counter.getdriftlog.com/bingo/" />
+<meta name="apple-itunes-app" content="app-id=6785328399, affiliate-data=pt=129098692&amp;ct=en_bingo_sb" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Driftlog" />
+<meta property="og:url" content="https://counter.getdriftlog.com/bingo/" />
+<meta property="og:title" content="Travel Bingo 2027" />
+<meta property="og:description" content="A bingo card of the places and travel goals you want for 2027. Stamp a square when you've done it, and save or share the card. Nothing is uploaded." />
+<meta property="og:image" content="https://counter.getdriftlog.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="How many countries have you been to? Drop in your photos and the map fills in." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Travel Bingo 2027" />
+<meta name="twitter:description" content="A bingo card of the places and travel goals you want for 2027. Stamp a square when you've done it, and save or share the card. Nothing is uploaded." />
+<meta name="twitter:image" content="https://counter.getdriftlog.com/og.png" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Driftlog: Travel Bingo 2027",
+"url":"https://counter.getdriftlog.com/bingo/","applicationCategory":"TravelApplication",
+"operatingSystem":"Any (runs in the browser)",
+"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+"description":"Makes a 3×3 or 5×5 bingo card of the places and travel goals someone wants for 2027, as a 1080 × 1350 image. Squares are typed, picked from a list of ideas or filled at random. Each square is stamped with the date when it is done, and complete lines are counted. Runs entirely in the browser: no upload, no account. The card is kept in the browser's local storage and in a link the person chooses to share.",
+"author":{"@type":"Person","name":"Akira Takashima"},
+"publisher":{"@type":"Organization","name":"Shiori Studio"}}
+</script>
+<script type="application/ld+json" id="faqLd">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a travel bingo card?","acceptedAnswer":{"@type":"Answer","text":"A grid of places and travel goals for one year. You fill the squares at the start, stamp each one when you have done it, and a full row, column or diagonal makes a line. It is a wish list for the year, laid out so you can see how it is going."}},
+{"@type":"Question","name":"Should I pick 3 × 3 or 5 × 5?","acceptedAnswer":{"@type":"Answer","text":"3 × 3 has nine squares, enough for a year with a few trips. 5 × 5 has 24 squares and a free square in the centre that counts as done from the start. You can switch size while you are filling the card, and nothing you typed is lost."}},
+{"@type":"Question","name":"Can I change a square after I have started?","acceptedAnswer":{"@type":"Answer","text":"Yes. Press Edit squares, change the text and press Finish my card again. The stamps stay where they are. A link you sent earlier still shows the card as it was, so send a new one."}},
+{"@type":"Question","name":"Where is my card kept during the year?","acceptedAnswer":{"@type":"Answer","text":"In this browser, on this device, so it is here when you come back. To carry on with it on another phone or computer, or to keep a copy, press Copy link and open the link there, then press Keep this card on this device. Clearing this site's data in the browser removes the saved card; a link you kept still opens it."}},
+{"@type":"Question","name":"Is it free? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Free, with no account and no sign-up. Nothing is uploaded, and the page has no analytics and no cookies."}}
+]}
+</script>
+<link rel="stylesheet" href="/fonts.css" />
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  [hidden]{display:none!important}
+  /* The counter's colours: --muted2 and --accent-t for small text, --accent-d under white text (WCAG AA on cream2). */
+  :root{
+    --cream:#FCF7F0; --cream2:#F6EADF; --ink:#322014; --muted:#7A6555; --muted2:#7D6656;
+    --accent:#D6692E; --accent-d:#B9561F; --accent-t:#A84D1B; --line:#EAD9C9; --card:#FFFDFB; --tint:#FFF6EE; --over:#8E1F12;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(180deg,var(--cream) 0%,var(--cream2) 100%);
+    color:var(--ink);min-height:100vh;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{text-align:center;padding:56px 0 6px}
+  .kicker{font-size:12px;letter-spacing:.38em;font-weight:600;color:var(--accent-t);text-transform:uppercase}
+  .kicker a{color:inherit;text-decoration:none}
+  h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(34px,6vw,56px);line-height:1.14;margin-top:18px;letter-spacing:-.015em;text-wrap:balance}
+  .lead{font-weight:300;color:var(--muted);margin:18px auto 0;max-width:600px;font-size:clamp(15px,2.1vw,18px)}
+  .card{margin:30px 0 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px}
+  .hint{color:var(--muted);font-size:14px;margin-top:6px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .btn{font-family:inherit;font-weight:500;font-size:15px;padding:12px 20px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;display:inline-block;line-height:1.3;min-height:44px}
+  .btn.primary{background:var(--accent-d);border-color:var(--accent-d);color:#fff}
+  .btn.primary:hover{background:var(--accent-t);border-color:var(--accent-t)}
+  .btn:hover{border-color:var(--accent)}
+  .btn:focus-visible,.linkbtn:focus-visible,.chip:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,h2:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .linkbtn{font:inherit;font-size:14px;background:none;border:0;color:var(--accent-t);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 0;min-height:36px}
+  label{font-size:13px;color:var(--muted);font-weight:500;display:block;margin-bottom:4px}
+  label .opt{font-weight:400;color:var(--muted2)}
+  input[type=text],select{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:9px 10px;width:100%;min-width:0;max-width:100%;display:block;min-height:44px;-webkit-appearance:none;appearance:none}
+  select{-webkit-appearance:menulist;appearance:auto}
+  .say{font-size:15px;margin-top:22px;padding:14px 16px;border-radius:14px;background:var(--tint);border:1px solid var(--line)}
+  .say.bad{background:#FBEDEA;border-color:#E9C3BC}
+  .small{font-size:13px;color:var(--muted);margin-top:6px}
+  .note{font-size:12.5px;color:var(--muted2);margin-top:12px}
+
+  /* the card: a canvas, with one button laid over each square */
+  .stage{margin-top:26px;text-align:center}
+  .stage h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(24px,4.2vw,30px);line-height:1.2;text-wrap:balance}
+  .stage h2:focus{outline:none}
+  .stage .hint{margin:6px auto 0;max-width:520px}
+  .sizes{display:inline-flex;gap:4px;margin-top:16px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:999px}
+  .sizes label{position:relative;margin:0;font-size:15px;color:var(--muted)}
+  .sizes input{position:absolute;top:0;left:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .sizes span{display:block;font-weight:500;line-height:1.4;padding:9px 24px;border-radius:999px;font-variant-numeric:tabular-nums}
+  .sizes input:checked + span{background:var(--accent-d);color:#fff}
+  .sizes input:focus-visible + span{outline:2px solid var(--accent);outline-offset:3px}
+  .cardbox{position:relative;width:min(100%,480px);margin:18px auto 0}
+  #card{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:14px;background:#FAF6EF;
+    box-shadow:0 0 0 1px var(--line),0 14px 36px rgba(50,32,20,.12)}
+  .sq{position:absolute;margin:0;padding:0;border:0;border-radius:7%;background:transparent;color:inherit;font:inherit;cursor:pointer;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  @media (hover:hover){ .sq:hover{background:rgba(214,105,46,.08)} }
+  .sq:active{background:rgba(214,105,46,.16)}
+  .sq:focus-visible{outline:3px solid var(--accent-d);outline-offset:2px}
+  .sq.on{box-shadow:inset 0 0 0 3px var(--accent-d);background:rgba(214,105,46,.07)}
+  .sq.empty::before{content:"+";position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;
+    font-size:clamp(18px,5vw,28px);font-weight:300;line-height:1;color:var(--muted2)}
+  .sq.just::after{content:"";position:absolute;top:6%;right:6%;bottom:6%;left:6%;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:ring .6s ease-out}
+  @keyframes ring{from{transform:scale(.7);opacity:.9}to{transform:scale(1.3);opacity:0}}
+  .tally{margin:14px auto 0;font-size:16px;font-weight:500;min-height:26px;font-variant-numeric:tabular-nums}
+
+  /* under the card */
+  #panel{margin-top:16px}
+  .sub{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:18px;line-height:1.3;margin-top:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{font:inherit;font-size:14px;line-height:1.3;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);cursor:pointer;text-align:left}
+  .chip:hover{border-color:var(--accent)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+  .pair .f{min-width:0}
+  #playBox .btns,#viewBox .btns{margin-top:0}
+  #status{color:var(--muted);font-size:14px;margin-top:14px;min-height:22px}
+  .listbox{margin-top:8px;font-size:14px}
+  .listbox summary{cursor:pointer;color:var(--accent-t);padding:8px 0;width:fit-content}
+  .listbox ol{margin:4px 0 0 26px;display:grid;gap:4px}
+  .listbox li span{color:var(--muted)}
+  .low{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:6px}
+
+  .appline{text-align:center;font-size:14px;color:var(--muted);margin:30px auto 0;max-width:600px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .appline a{color:var(--accent-t);font-weight:500}
+  .how,.faq{margin:48px auto 0;max-width:680px;font-size:14px;color:var(--muted)}
+  .how h2,.faq h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:21px;color:var(--ink);margin-bottom:10px;text-align:center}
+  .how dl,.faq dl{display:grid;gap:14px}
+  .how dt,.faq dt{color:var(--ink);font-weight:500}
+  .how dd,.faq dd{margin-top:2px}
+  .how a,.faq a{color:var(--accent-t)}
+  footer{text-align:center;padding:48px 0 60px;color:var(--muted2);font-size:13px}
+  footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  @media (max-width:600px){
+    header{padding-top:40px}
+    .card{padding:20px 16px}
+    .pair{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (prefers-reduced-motion: reduce){ .sq.just::after{animation:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker"><a href="/">Driftlog</a></div>
+    <h1>Travel Bingo 2027</h1>
+    <p class="lead">Fill a bingo card with the places and travel goals you want for 2027. Stamp a square when you've done it, and save or send the card as an image. It all runs in your browser: nothing is uploaded, and there's no account.</p>
+  </header>
+
+  <p class="say bad" id="linkErr" role="alert" hidden></p>
+
+  <section class="stage" id="stage" aria-labelledby="stageTitle">
+    <h2 id="stageTitle" tabindex="-1">Fill your card</h2>
+    <p class="hint" id="stageHint">Tap a square and type a place or a goal, or tap an idea under the card.</p>
+    <div class="sizes" id="sizes" role="radiogroup" aria-label="Size of the card">
+      <label><input type="radio" name="size" id="size3" value="3" checked /><span>3 × 3</span></label>
+      <label><input type="radio" name="size" id="size5" value="5" /><span>5 × 5</span></label>
+    </div>
+    <div class="cardbox">
+      <canvas id="card" width="1080" height="1350" role="img" aria-label="Travel Bingo 2027"></canvas>
+      <div id="cells" role="group" aria-label="The squares of the card"></div>
+    </div>
+    <p class="tally" id="tally" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="panel" aria-label="Fill, share and keep the card">
+    <div id="editor">
+      <div class="f">
+        <label for="sq" id="sqLabel">Square 1 of 9</label>
+        <input type="text" id="sq" maxlength="56" autocomplete="off" enterkeyhint="next" placeholder="e.g. A night train" aria-describedby="sqHelp" />
+      </div>
+      <p class="small" id="sqHelp">Up to 28 characters. Enter goes to the next square.</p>
+      <h3 class="sub" id="ideasTitle">Ideas</h3>
+      <div class="chips" id="ideas" role="group" aria-labelledby="ideasTitle"></div>
+      <button class="linkbtn" id="moreIdeas" type="button">More ideas</button>
+      <div class="pair">
+        <div class="f"><label for="place">Or add a country</label><select id="place"><option value="">Choose a country</option></select></div>
+        <div class="f"><label for="name">Name on the card <span class="opt">(optional)</span></label><input type="text" id="name" maxlength="48" autocomplete="off" placeholder="e.g. Sam" /></div>
+      </div>
+      <div class="btns">
+        <button class="btn primary" id="finishBtn" type="button">Finish my card</button>
+        <button class="btn" id="fillBtn" type="button">Fill the rest for me</button>
+      </div>
+    </div>
+    <div id="playBox" hidden>
+      <div class="btns">
+        <button class="btn primary" id="shareBtn" type="button">Share</button>
+        <button class="btn" id="saveBtn" type="button">Save image</button>
+        <button class="btn" id="copyBtn" type="button">Copy link</button>
+      </div>
+    </div>
+    <div id="viewBox" hidden>
+      <div class="btns">
+        <button class="btn primary" id="makeBtn" type="button">Make your own</button>
+        <button class="btn" id="keepBtn" type="button">Keep this card on this device</button>
+      </div>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <details class="listbox" id="listBox" hidden><summary>The squares as a list</summary><ol id="list"></ol></details>
+    <p class="note" id="note"></p>
+    <div class="low">
+      <button class="linkbtn" id="editBtn" type="button" hidden>Edit squares</button>
+      <button class="linkbtn" id="startBtn" type="button" hidden>Start over</button>
+    </div>
+  </section>
+
+  <p class="appline">Driftlog, an app for iPhone and Android, fills in your map on its own from your photos as you travel, so the places on your card show up there too. <a id="appLink" href="https://apps.apple.com/app/id6785328399?ppid=5a2b9909-a132-4847-9b8b-75121e8f78e1&amp;pt=129098692&amp;ct=en_bingo&amp;mt=8" rel="noopener">See it on the App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.shioristudio.zubotabi" rel="noopener">Google Play</a></p>
+
+  <section class="how" aria-labelledby="howTitle">
+    <h2 id="howTitle">How it works</h2>
+    <dl>
+      <div><dt>Fill the squares</dt><dd>Type your own, tap an idea, or press <b>Fill the rest for me</b>. A square holds up to 28 characters. The ideas are a fixed list that comes with the page; nothing is looked up.</dd></div>
+      <div><dt>Stamp them through the year</dt><dd>Tap a square on the day you do it and it is stamped with that day's date, taken from your device's clock. Tap it again to take the stamp off.</dd></div>
+      <div><dt>Lines</dt><dd>A line is a full row, column or diagonal of stamped squares. A 3 × 3 card has 8 possible lines and a 5 × 5 card has 12; its free centre square always counts.</dd></div>
+      <div><dt>The image and the link</dt><dd>The card is a 1080 × 1350 image (4:5), drawn in your browser. <b>Copy link</b> and <b>Share</b> make a link that holds the whole card after its #: the size, the text of every square, the name if you gave one, and which squares are stamped and when. Browsers do not send that part of a link to a server. Anyone who has the link can read the card. A link shows the card as it was when you made it, so send a new one after you stamp more squares.</dd></div>
+      <div><dt>Privacy</dt><dd>Nothing you type leaves your browser. The page has no analytics and no cookies, and asks the server only for its own files. Your card is kept in this browser's local storage, on this device, and in the link you choose to share. <b>Start over</b> removes it from this browser.</dd></div>
+    </dl>
+  </section>
+
+  <section class="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Questions</h2>
+    <dl id="faq">
+      <div><dt>What is a travel bingo card?</dt><dd>A grid of places and travel goals for one year. You fill the squares at the start, stamp each one when you have done it, and a full row, column or diagonal makes a line. It is a wish list for the year, laid out so you can see how it is going.</dd></div>
+      <div><dt>Should I pick 3 × 3 or 5 × 5?</dt><dd>3 × 3 has nine squares, enough for a year with a few trips. 5 × 5 has 24 squares and a free square in the centre that counts as done from the start. You can switch size while you are filling the card, and nothing you typed is lost.</dd></div>
+      <div><dt>Can I change a square after I have started?</dt><dd>Yes. Press Edit squares, change the text and press Finish my card again. The stamps stay where they are. A link you sent earlier still shows the card as it was, so send a new one.</dd></div>
+      <div><dt>Where is my card kept during the year?</dt><dd>In this browser, on this device, so it is here when you come back. To carry on with it on another phone or computer, or to keep a copy, press Copy link and open the link there, then press Keep this card on this device. Clearing this site's data in the browser removes the saved card; a link you kept still opens it.</dd></div>
+      <div><dt>Is it free? Do I need an account?</dt><dd>Free, with no account and no sign-up. Nothing is uploaded, and the page has no analytics and no cookies.</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    Made by <a href="https://getdriftlog.com" rel="noopener">Driftlog</a> — a travel map that fills itself in. · <a href="/">Count all your countries from photos</a> · <a href="/2026/">Your 2026 in travel</a> · <a href="/passport/">Passport page</a> · <a href="/schengen/">Schengen calculator</a> · <a href="https://ja-counter.getdriftlog.com/bingo/" hreflang="ja" lang="ja">日本語</a>
+  </footer>
+</div>
+
+<script src="/kit.js"></script>
+<script src="/bingo/bingo.js"></script>
+<script>
+'use strict';
+const Kit = window.DriftlogKit;     // the countries, the App Store link, sharing: /kit.js
+const B = window.DriftlogBingo;     // what fits in a square, the lines, the link, the drawing: /bingo/bingo.js
+const LANG = 'en', T = B.WORDS[LANG];
+// Everything this page says. The Japanese page (ja-counter.getdriftlog.com/bingo/) has the same script with its own L.
+const L = {
+  fonts: ['600 76px Fraunces', '500 30px Inter', '600 24px Inter'],     // what the card is drawn in
+  fileName: 'travel-bingo-2027.png',
+  title: { edit: 'Fill your card', play: 'Your card', view: 'A card from a link' },
+  hint: {
+    edit: 'Tap a square and type a place or a goal, or tap an idea under the card.',
+    play: 'Tap a square on the day you do it. Tap it again to take the stamp off.',
+    view: 'Someone sent you this card. You can look at it here, but not change it.',
+  },
+  note: {
+    edit: 'The card is saved in this browser as you go, and nowhere else.',
+    play: 'The card is saved in this browser. To carry on with it on another phone or computer, copy the link and open it there.',
+    view: 'Is this your own card, opened on another device? Press Keep this card on this device and carry on stamping here.',
+  },
+  sqLabel: (i, n) => `Square ${i} of ${n}`,
+  sqEdit: (i, n, text) => `Square ${i} of ${n}: ${text || 'empty'}`,
+  sqPlay: (i, text, date) => `Square ${i}: ${text}${date ? `, done on ${date}` : ''}`,
+  listDone: date => ` — done on ${date}`,
+  cardLabel: (name, tally) => `${T.title}${name ? ', ' + name : ''}. ${tally}.`,
+  filled: (k, n) => k === n ? `All ${n} squares filled` : `${k} of ${n} squares filled`,
+  tally: (lines, done, n) => `${T.lines(lines)} · ${done} of ${n} squares done`,
+  stillEmpty: k => k === 1 ? 'One square is still empty. Fill it, or press Fill the rest for me.' : `${k} squares are still empty. Fill them, or press Fill the rest for me.`,
+  filledRest: k => k === 1 ? 'Filled one square. To change it, tap it and type.' : `Filled ${k} squares. To change one, tap it and type.`,
+  nothingToFill: 'Every square is filled already.',
+  allFilled: 'Every square is filled. Press Finish my card when you are happy with it.',
+  ready: 'Your card is ready. Tap a square when you have done it.',
+  newLine: (added, total) => `${added === 1 ? 'That completes a line' : `That completes ${added} lines`}: ${T.lines(total)} so far.`,
+  allDone: 'Every square is stamped. That is the whole card.',
+  unstamped: 'Stamp removed.',
+  undoAsk: text => `Take the stamp off “${text}”?`,
+  startAsk: 'Start over? This removes the card saved in this browser. A link you have already sent keeps working.',
+  startedOver: 'Started over. The saved card is gone from this browser.',
+  keepAsk: 'This replaces the card already saved in this browser. Keep the card from the link instead?',
+  kept: 'This card is now saved in this browser. Tap a square when you have done it.',
+  saving: 'Saving travel-bingo-2027.png (1080 × 1350).',
+  copyLink: 'Copy link', copiedShort: 'Copied',
+  copied: 'Link copied. It holds the whole card.',
+  copyFail: 'The link could not be copied for you. Copy it from the box that opened.',
+  copyPrompt: 'Copy this link:',
+  shareLine: lines => lines ? `My Travel Bingo 2027: ${T.lines(lines)} so far. See my card and make yours:` : 'My Travel Bingo 2027. See my card and make yours:',
+  linkErr: {
+    broken: 'That link does not hold a card this page can read. It may have been cut short on the way: ask for it again.',
+    'too-long': 'That link is too long to be a card from this page.',
+    version: 'That link was made by a newer version of this page. Reload the page and open the link again.',
+  },
+  makeOwn: 'Make your own', backToMine: 'Go to my card',
+  // What the picker under the ideas offers: [[group label or null, names]].
+  places: fits => [[null, Kit.byName(Kit.COUNTRIES.map(c => c.code)).map(Kit.nameOf).filter(fits)]],
+};
+// ---------- from here on the English and the Japanese page are the same ----------
+const $ = s => document.querySelector(s);
+const canvas = $('#card'), cellsEl = $('#cells'), sq = $('#sq'), nameEl = $('#name'), statusEl = $('#status'), tallyEl = $('#tally');
+const POOL = B.POOLS[LANG], LIMIT = T.limit, SLOTS = B.goals(5), PER = 10;
+// The address a link starts with: this page, wherever it is served from.
+const PAGE_URL = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : Kit.SITE + '/bingo/';
+const calm = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const setStatus = t => { statusEl.textContent = t; };
+$('#appLink').href = Kit.storeUrl(LANG + '_bingo');
+
+// ---------- the card, kept in this browser ----------
+// st is the visitor's own card: n (3 or 5), name, 24 texts and the day each was stamped, and whether it is finished
+// (play). A 3×3 card shows the first nine of the 24, so changing size while filling loses nothing.
+// mode: 'edit' (filling), 'play' (stamping through the year), 'view' (someone's link, read-only: shared).
+const KEY = 'driftlog-bingo-2027-v1';
+const blank = () => ({ n: 3, name: '', items: new Array(SLOTS).fill(''), done: new Array(SLOTS).fill(null), play: false });
+const count = s => B.goals(s.n);
+const full = s => s.items.slice(0, count(s)).every(Boolean);
+let st = blank(), mode = 'edit', shared = null, sel = 0, prepared = null, deck = null, page = 0, just = -1, built = '', btns = [];
+function load(){
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e){}
+  const s = blank();
+  if (!o || o.v !== 1 || !B.SIZES.includes(o.n) || !Array.isArray(o.items) || !Array.isArray(o.done)) return s;
+  s.n = o.n;
+  s.name = B.clip(typeof o.name === 'string' ? o.name : '', B.NAME_UNITS);
+  for (let g = 0; g < SLOTS; g++){
+    s.items[g] = B.clip(typeof o.items[g] === 'string' ? o.items[g] : '', B.MAX_UNITS);
+    s.done[g] = s.items[g] && B.isoToDay(o.done[g]) !== null ? o.done[g] : null;
+  }
+  s.play = o.play === true && full(s);
+  return s;
+}
+const hasOwn = () => st.items.some(Boolean) || !!st.name;
+function save(){
+  try {
+    if (!hasOwn()) localStorage.removeItem(KEY);
+    else localStorage.setItem(KEY, JSON.stringify({ v: 1, n: st.n, name: st.name, items: st.items, done: st.done, play: st.play }));
+  } catch (e){}                                                    // private mode, storage full: the card still works until the tab closes
+}
+const ownCard = () => ({ n: st.n, name: st.name, t: st.items.slice(0, count(st)), d: st.done.slice(0, count(st)) });
+const shown = () => mode === 'view' && shared ? shared : ownCard();
+const firstEmpty = () => st.items.slice(0, count(st)).findIndex(x => !x);
+// The next empty square after g, going round; -1 when the card is full.
+function nextEmpty(g){
+  const n = count(st);
+  for (let i = 1; i <= n; i++) if (!st.items[(g + i) % n]) return (g + i) % n;
+  return -1;
+}
+
+// ---------- the link ----------
+// The card is in the address only while someone else's card is on the page. Once a link has been read into this
+// browser's own card (or was that card already), the address goes back to the plain page, so the browser's own
+// share button never sends a card nobody chose to send.
+function clearHash(){
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e){}
+}
+function route(){
+  const r = B.readLink(location.hash), err = $('#linkErr');
+  err.hidden = true; shared = null;
+  if (r && r.card){
+    if (st.play && B.sameCard(r.card, ownCard())) clearHash();     // this browser's own card, opened from its own link
+    else { shared = r.card; mode = 'view'; return; }
+  } else if (r && r.error){
+    err.textContent = L.linkErr[r.error] || L.linkErr.broken; err.hidden = false;
+    clearHash();
+  }
+  mode = st.play ? 'play' : 'edit';
+}
+
+// ---------- drawing ----------
+const loadFonts = () => document.fonts && document.fonts.load ? Promise.all(L.fonts.map(f => document.fonts.load(f))).catch(() => {}) : Promise.resolve();
+const tallyText = sum => mode === 'edit' ? L.filled(sum.filled, sum.total) : L.tally(sum.lines, sum.done, sum.total);
+// One button over each square of the canvas, placed by the card's own measurements. Built again only when the
+// size or the mode changes. Someone else's card has no buttons: it has the list under it instead.
+function buildCells(n){
+  const key = mode + n;
+  if (key === built) return;
+  built = key; btns = [];
+  cellsEl.textContent = '';
+  if (mode === 'view') return;
+  const lay = B.layout(n), pct = (v, of) => (v / of * 100).toFixed(3) + '%';
+  for (let g = 0; g < B.goals(n); g++){
+    const r = lay.cells[B.cellOf(n, g)], b = document.createElement('button');
+    b.type = 'button'; b.className = 'sq';
+    b.style.left = pct(r.x, B.CARD.W); b.style.top = pct(r.y, B.CARD.H); b.style.width = pct(r.s, B.CARD.W); b.style.height = pct(r.s, B.CARD.H);
+    b.addEventListener('click', () => tapSquare(g));
+    b.addEventListener('keydown', e => arrows(e, n, g));
+    cellsEl.appendChild(b); btns.push(b);
+  }
+}
+function syncCells(card){
+  btns.forEach((b, g) => {
+    const text = card.t[g], iso = text ? card.d[g] : null;
+    if (mode === 'edit'){
+      b.removeAttribute('aria-pressed');
+      if (g === sel) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      b.setAttribute('aria-label', L.sqEdit(g + 1, btns.length, text));
+      b.className = 'sq' + (g === sel ? ' on' : '') + (text ? '' : ' empty');
+    } else {
+      b.removeAttribute('aria-current');
+      b.setAttribute('aria-pressed', iso ? 'true' : 'false');
+      b.setAttribute('aria-label', L.sqPlay(g + 1, text, iso ? T.longDate(iso) : ''));
+      b.className = 'sq' + (g === just ? ' just' : '');
+    }
+  });
+}
+function drawList(card){
+  const ol = $('#list');
+  ol.textContent = '';
+  card.t.forEach((text, g) => {
+    const li = document.createElement('li');
+    li.textContent = text;
+    if (card.d[g]){ const s = document.createElement('span'); s.textContent = L.listDone(T.longDate(card.d[g])); li.appendChild(s); }
+    ol.appendChild(li);
+  });
+}
+// The canvas and everything that says what is on it. Returns what the card holds (B.drawCard).
+function paint(){
+  const card = shown(), sum = B.drawCard(canvas, card, LANG), tally = tallyText(sum);
+  canvas.setAttribute('aria-label', L.cardLabel(card.name, tally));
+  if (tallyEl.textContent !== tally) tallyEl.textContent = tally;
+  syncCells(card);
+  prepared = null;
+  if (mode !== 'edit') drawList(card);
+  if (mode === 'play'){
+    // iOS opens the share sheet only when share() runs straight from the tap, so the image is made ahead of time.
+    const hash = B.encode(card);
+    if (hash) prepared = Kit.prepareShare(canvas, { fileName: L.fileName, text: L.shareLine(sum.lines), url: PAGE_URL + '#' + hash });
+  }
+  return sum;
+}
+// The whole page for the mode it is in.
+function render(){
+  const card = shown();
+  $('#stageTitle').textContent = L.title[mode];
+  $('#stageHint').textContent = L.hint[mode];
+  $('#note').textContent = L.note[mode];
+  $('#sizes').hidden = mode !== 'edit';
+  $('#editor').hidden = mode !== 'edit';
+  $('#playBox').hidden = mode !== 'play';
+  $('#viewBox').hidden = mode !== 'view';
+  $('#listBox').hidden = mode === 'edit';
+  cellsEl.hidden = mode === 'view';
+  $('#editBtn').hidden = mode !== 'play';
+  $('#startBtn').hidden = mode === 'view' || !hasOwn();
+  $('#makeBtn').textContent = hasOwn() ? L.backToMine : L.makeOwn;
+  $('#size3').checked = st.n === 3; $('#size5').checked = st.n === 5;
+  if (mode === 'edit'){
+    if (sel >= count(st)) sel = Math.max(0, firstEmpty());
+    sq.value = st.items[sel]; nameEl.value = st.name;
+    $('#sqLabel').textContent = L.sqLabel(sel + 1, count(st));
+    drawIdeas();
+  }
+  buildCells(card.n);
+  return paint();
+}
+function toTop(){
+  $('#stageTitle').focus({ preventScroll: true });
+  $('#stage').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
+}
+
+// ---------- filling the card ----------
+function select(g, focus){
+  sel = g; sq.value = st.items[g];
+  $('#sqLabel').textContent = L.sqLabel(g + 1, count(st));
+  syncCells(ownCard());
+  if (focus) sq.focus();
+}
+// A text field that never holds more than the card takes. While a Japanese word is still being composed nothing
+// is cut; the square shows what is typed so far.
+function bindText(el, limit, set){
+  let composing = false;
+  const read = () => {
+    if (!composing && B.width(B.clean(el.value)) > limit) el.value = B.clip(el.value, limit);
+    set(B.clip(el.value, limit));
+    $('#startBtn').hidden = !hasOwn();
+    save(); paint();
+  };
+  el.addEventListener('compositionstart', () => { composing = true; });
+  el.addEventListener('compositionend', () => { composing = false; read(); });
+  el.addEventListener('input', read);
+}
+bindText(sq, LIMIT, v => { st.items[sel] = v; });
+bindText(nameEl, B.NAME_UNITS, v => { st.name = v; });
+sq.addEventListener('blur', () => { sq.value = st.items[sel]; });
+nameEl.addEventListener('blur', () => { nameEl.value = st.name; });
+sq.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;       // Enter that ends a Japanese word is not ours
+  e.preventDefault();
+  const next = sel + 1 < count(st) ? sel + 1 : firstEmpty();
+  if (next >= 0 && next !== sel) select(next, true);
+  else { sq.value = st.items[sel]; $('#finishBtn').focus(); }
+});
+// An idea or a place goes into the square being typed in if that is empty, otherwise into the next empty one, so
+// tapping ideas one after another fills the card and never writes over something typed. On a full card it
+// replaces the square that is selected.
+function put(text){
+  const g = !st.items[sel] || nextEmpty(sel) < 0 ? sel : nextEmpty(sel);
+  st.items[g] = B.clip(text, B.MAX_UNITS);
+  const next = nextEmpty(g);
+  sel = next >= 0 ? next : g;
+  save(); render();
+  setStatus(next >= 0 ? '' : L.allFilled);
+}
+// Ten ideas at a time, in an order shuffled once a visit, without the ones already on the card.
+function drawIdeas(){
+  const box = $('#ideas'), used = new Set(st.items.slice(0, count(st)));
+  if (!deck) deck = B.shuffle(POOL);
+  const free = deck.filter(x => !used.has(x));
+  if (page * PER >= free.length) page = 0;
+  box.textContent = '';
+  free.slice(page * PER, page * PER + PER).forEach((text, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = text;
+    b.addEventListener('click', () => {
+      put(text);
+      const again = box.children[Math.min(i, box.children.length - 1)];        // keep a keyboard where it was
+      if (again) again.focus();
+    });
+    box.appendChild(b);
+  });
+  $('#moreIdeas').hidden = free.length <= PER;
+}
+$('#moreIdeas').addEventListener('click', () => { page++; drawIdeas(); });
+{
+  const picker = $('#place');
+  for (const [label, names] of L.places(x => B.clip(x, LIMIT) === x)){
+    let into = picker;
+    if (label){ into = document.createElement('optgroup'); into.label = label; picker.appendChild(into); }
+    for (const name of names){ const o = document.createElement('option'); o.value = name; o.textContent = name; into.appendChild(o); }
+  }
+  picker.addEventListener('change', () => { const v = picker.value; picker.value = ''; if (v) put(v); });
+}
+for (const id of ['#size3', '#size5']) $(id).addEventListener('change', e => {
+  if (!e.target.checked) return;
+  st.n = +e.target.value;
+  save(); render(); setStatus('');
+});
+$('#fillBtn').addEventListener('click', () => {
+  const n = count(st), empty = [];
+  for (let g = 0; g < n; g++) if (!st.items[g]) empty.push(g);
+  if (!empty.length){ setStatus(L.nothingToFill); return; }
+  const picks = B.pickIdeas(POOL, new Set(st.items.slice(0, n)), empty.length);
+  empty.forEach((g, i) => { if (picks[i]) st.items[g] = picks[i]; });
+  save(); render();
+  setStatus(L.filledRest(empty.length));
+});
+$('#finishBtn').addEventListener('click', () => {
+  const g = firstEmpty();
+  if (g >= 0){
+    select(g, false);
+    setStatus(L.stillEmpty(st.items.slice(0, count(st)).filter(x => !x).length));
+    return;
+  }
+  for (let i = 0; i < SLOTS; i++) if (!st.items[i]) st.done[i] = null;
+  st.play = true; mode = 'play';
+  save(); render(); setStatus(L.ready); toTop();
+});
+
+// ---------- through the year ----------
+function tapSquare(g){
+  if (mode === 'edit'){ select(g, true); return; }
+  if (mode !== 'play') return;
+  const before = B.doneLines(st.n, ownCard().d).length;
+  if (st.done[g]){
+    if (!confirm(L.undoAsk(st.items[g]))) return;
+    st.done[g] = null; just = -1;
+  } else {
+    st.done[g] = B.todayIso(); just = g;
+    setTimeout(() => { if (just === g){ just = -1; if (btns[g]) btns[g].classList.remove('just'); } }, 700);
+  }
+  save();
+  const sum = paint();
+  setStatus(!st.done[g] ? L.unstamped : sum.done === sum.total ? L.allDone : sum.lines > before ? L.newLine(sum.lines - before, sum.lines) : '');
+}
+// The arrow keys walk the grid (Tab does too, square by square); the free centre is stepped over.
+function arrows(e, n, g){
+  const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (!step) return;
+  const c = B.cellOf(n, g);
+  let x = c % n, y = Math.floor(c / n);
+  do { x += step[0]; y += step[1]; } while (x >= 0 && x < n && y >= 0 && y < n && y * n + x === B.freeCell(n));
+  if (x < 0 || x >= n || y < 0 || y >= n) return;
+  e.preventDefault();
+  btns[B.goalOf(n, y * n + x)].focus();
+}
+$('#shareBtn').addEventListener('click', e => { if (prepared) Kit.share(prepared, { button: e.currentTarget, setStatus }); });
+$('#saveBtn').addEventListener('click', () => {
+  if (prepared && prepared.file){
+    const a = document.createElement('a');
+    a.download = L.fileName; a.href = URL.createObjectURL(prepared.file);
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  } else Kit.saveCanvas(canvas, L.fileName);
+  setStatus(L.saving);
+});
+$('#copyBtn').addEventListener('click', async e => {
+  if (!prepared) return;
+  const b = e.currentTarget, url = prepared.url;
+  try {
+    await navigator.clipboard.writeText(url);
+    setStatus(L.copied);
+    b.textContent = L.copiedShort;
+    setTimeout(() => { b.textContent = L.copyLink; }, 2000);
+  } catch (err){
+    setStatus(L.copyFail);
+    window.prompt(L.copyPrompt, url);
+  }
+});
+$('#editBtn').addEventListener('click', () => {
+  mode = 'edit'; st.play = false; sel = 0;
+  save(); render(); setStatus(''); toTop();
+});
+$('#startBtn').addEventListener('click', () => {
+  if (!confirm(L.startAsk)) return;
+  st = blank(); sel = 0; deck = null; page = 0; mode = 'edit';
+  save(); render(); setStatus(L.startedOver); toTop();
+});
+
+// ---------- a card from a link ----------
+$('#makeBtn').addEventListener('click', () => {
+  clearHash(); shared = null; mode = st.play ? 'play' : 'edit'; sel = Math.max(0, firstEmpty());
+  render(); setStatus(''); toTop();
+});
+$('#keepBtn').addEventListener('click', () => {
+  if (!shared || (hasOwn() && !confirm(L.keepAsk))) return;
+  const s = blank();
+  s.n = shared.n; s.name = shared.name; s.play = true;
+  shared.t.forEach((text, g) => { s.items[g] = text; s.done[g] = shared.d[g]; });
+  st = s; shared = null; mode = 'play';
+  save(); clearHash(); render(); setStatus(L.kept); toTop();
+});
+window.addEventListener('hashchange', () => { route(); sel = Math.max(0, firstEmpty()); render(); setStatus(''); });
+
+// ---------- start ----------
+st = load();
+route();
+sel = Math.max(0, firstEmpty());
+render();
+// Drawn once straight away, and again when Fraunces and Inter are in: a canvas does not redraw itself. The same
+// when a later part of a font arrives (Inter comes in pieces by script, so Greek or Cyrillic typed into a square
+// fetches its piece on first use).
+const redraw = () => { B.resetFit(); paint(); };
+loadFonts().then(redraw);
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', redraw);
+</script>
+</body>
+</html>

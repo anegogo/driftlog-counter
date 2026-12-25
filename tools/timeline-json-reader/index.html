@@ -147,7 +147,7 @@
 
   <div class="card cta">
     <h2 data-i18n="ctah">Want it to keep filling in by itself?</h2>
-    <p data-i18n="ctap">Driftlog is the iPhone app that does this automatically: it records the countries and cities you pass through in the background — no check-ins, no account, no server, no subscription. It can also rebuild past trips from your photo library, the same way this page does.</p>
+    <p data-i18n="ctap">Driftlog is the iPhone app that does this automatically: it records the countries and cities you pass through in the background — no check-ins, no account, no subscription, and no server that keeps your records. It can also rebuild past trips from your photo library, the same way this page does.</p>
     <div class="row">
       <a class="btn primary" href="https://apps.apple.com/app/id6785328399" rel="noopener" data-i18n="cta1">Get Driftlog on the App Store</a>
       <a class="btn" href="https://counter.getdriftlog.com/" rel="noopener" data-i18n="cta2">Count countries from your photos →</a>
@@ -159,8 +159,8 @@
   </footer>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script src="/tools/timeline-json-reader/vendor/d3.min.js"></script>
+<script src="/tools/timeline-json-reader/vendor/topojson-client.min.js"></script>
 <script>
 "use strict";
 /* ---------------- i18n ---------------- */
@@ -178,7 +178,7 @@ const I18N = {
     howh:"How to get your Timeline.json",
     howto:'<li>On your phone, open <b>Google Maps → your profile picture → Your Timeline</b>.</li><li>Tap <b>⋮ → Location and privacy settings → Export Timeline data</b>.</li><li>Save or share the exported file, then drop it in above. On desktop, Google Takeout’s old <code>Records.json</code> also works.</li>',
     ctah:"Want it to keep filling in by itself?",
-    ctap:"Driftlog is the iPhone app that does this automatically: it records the countries and cities you pass through in the background — no check-ins, no account, no server, no subscription. It can also rebuild past trips from your photo library, the same way this page does.",
+    ctap:"Driftlog is the iPhone app that does this automatically: it records the countries and cities you pass through in the background — no check-ins, no account, no subscription, and no server that keeps your records. It can also rebuild past trips from your photo library, the same way this page does.",
     cta1:"Get Driftlog on the App Store", cta2:"Count countries from your photos →",
     foot:"Built by Shiori Studio (Akira Takashima), Calgary. This page reads files locally in your browser; no data is ever sent anywhere.",
     reading:"Reading file…", parsing:"Parsing locations…", mapping:"Matching countries…",
@@ -200,7 +200,7 @@ const I18N = {
     howh:"Timeline.json の取り出し方",
     howto:'<li>スマホで <b>Google マップ → プロフィール写真 → タイムライン</b> を開きます。</li><li><b>⋮ → 位置情報とプライバシーの設定 → タイムラインのデータをエクスポート</b> をタップします。</li><li>保存または共有されたファイルを上の枠にドロップします。パソコンでは旧 Takeout の <code>Records.json</code> も使えます。</li>',
     ctah:"これからは自動で記録しませんか?",
-    ctap:"Driftlog は、この記録を自動で続ける iPhone アプリです。チェックイン不要・アカウントなし・サーバーなし・サブスクなしで、通過した国や都市をバックグラウンドで記録します。このページと同じ仕組みで、写真ライブラリから過去の旅を復元することもできます。",
+    ctap:"Driftlog は、この記録を自動で続ける iPhone アプリです。チェックイン不要・アカウントなし・サブスクなし（記録は端末の中だけ）で、通過した国や都市をバックグラウンドで記録します。このページと同じ仕組みで、写真ライブラリから過去の旅を復元することもできます。",
     cta1:"App Store で Driftlog を入手", cta2:"写真から訪問国を数える →",
     foot:"制作:Shiori Studio(高島彬)カルガリー。このページはブラウザ内でのみファイルを読み、データはどこにも送信されません。",
     reading:"ファイルを読み込み中…", parsing:"位置情報を解析中…", mapping:"国を判定中…",
@@ -330,7 +330,7 @@ function countryOf(lat,lng){
 }
 async function loadAtlas(){
   if(FEATURES) return FEATURES;
-  const res=await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");
+  const res=await fetch("/tools/timeline-json-reader/vendor/countries-110m.json");
   const topo=await res.json();
   FEATURES=topojson.feature(topo,topo.objects.countries).features
     .filter(f=>f.properties.name!=="Antarctica");
